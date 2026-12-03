@@ -50,7 +50,7 @@
     const name = escapeText(product.title);
     const group = escapeText(product.group);
     const label = escapeText(product.label);
-    const visual = `<img src="${escapeText(asset(product.image))}" alt="Ilustração de ${name}" loading="lazy" />`;
+    const visual = `<img src="${escapeText(asset(product.image))}" alt="Foto de ${name}" loading="lazy" />`;
     return `<article class="product-card">
       <div class="product-image-wrap tone-${escapeText(product.tone)}">
         ${label ? `<span class="product-badge">${label}</span>` : ''}
@@ -150,7 +150,7 @@
     root.innerHTML = state.cart.map((id, index) => {
       const product = products.find((p) => p.id === id);
       if (!product) return '';
-      const thumb = `<img src="${escapeText(asset(product.image))}" alt="Ilustração de ${escapeText(product.title)}" loading="lazy" />`;
+      const thumb = `<img src="${escapeText(asset(product.image))}" alt="Foto de ${escapeText(product.title)}" loading="lazy" />`;
       return `<div class="drawer-item">${thumb}<div class="drawer-item-details"><b>${escapeText(product.title)}</b><small>Produto de demonstração</small><span>${money(product.price)}</span></div><button type="button" data-remove="${index}" aria-label="Remover ${escapeText(product.title)} da sacola">×</button></div>`;
     }).join('');
   }
@@ -302,8 +302,8 @@
     if (event.target.dataset.fallbackSrc) return;
     if (!event.target.dataset.imageFallback) {
       event.target.dataset.imageFallback = 'true';
-      event.target.src = asset('tenis-creme.svg');
-      event.target.alt = 'Foto indisponível no domínio de origem — ilustração substituta';
+      event.target.src = asset('tenis-creme.webp');
+      event.target.alt = 'Foto indisponível — imagem substituta';
     }
   }, true);
   loadPersisted();

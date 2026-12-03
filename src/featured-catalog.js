@@ -85,7 +85,7 @@
     if (status) status.textContent = failed ? 'Foto indisponível' : isLive ? 'Carregando foto…' : 'Vitrine ilustrativa';
     if (!isLive && product.image) {
       img.src = `./assets/${product.image}`;
-      img.alt = `Ilustração: ${title}`;
+      img.alt = `Foto: ${title}`;
       img.hidden = false;
       hero.classList.add('hero-local-photo');
     } else if (isLive && !failed) {

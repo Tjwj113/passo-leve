@@ -23,4 +23,4 @@ https://tjwj113.github.io/passo-leve/ (após a publicação pelo GitHub Pages).
 
 ## Créditos das imagens
 
-As oito ilustrações de calçados foram substituídas por fotografias de catálogos públicos, armazenadas no repositório. As páginas selecionadas da Mobile Stock retornaram 404, por isso foram usadas referências fotográficas equivalentes de outros catálogos. Consulte [as fontes das fotos](assets/CREDITOS.md). Os nomes e preços continuam fictícios.
+As oito ilustrações de calçados foram substituídas por fotografias de catálogos públicos, armazenadas no repositório em WebP (600×600 px, cerca de 10 KB cada) para carregar rápido mesmo em internet lenta. As páginas selecionadas da Mobile Stock retornaram 404, por isso foram usadas referências fotográficas equivalentes de outros catálogos. Consulte [as fontes das fotos](assets/CREDITOS.md). Os nomes e preços continuam fictícios.
