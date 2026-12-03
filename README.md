@@ -10,7 +10,7 @@ Abra `index.html` no navegador. Não é necessário instalar dependências ou ex
 
 - Layout responsivo e catálogo com oito produtos ilustrativos.
 - Busca, filtros por categoria e preço, favoritos e sacola demonstrativa.
-- Banner rotativo com controles e imagens SVG locais.
+- Banner rotativo com controles e fotografias de produtos armazenadas localmente.
 - Persistência de favoritos e sacola no armazenamento local do navegador.
 
 ## Tecnologias
@@ -20,3 +20,7 @@ HTML, CSS e JavaScript, sem dependências externas. As imagens e os dados são l
 ## Endereço do site
 
 https://tjwj113.github.io/passo-leve/ (após a publicação pelo GitHub Pages).
+
+## Créditos das imagens
+
+As oito ilustrações de calçados foram substituídas por fotografias de catálogos públicos, armazenadas no repositório. As páginas selecionadas da Mobile Stock retornaram 404, por isso foram usadas referências fotográficas equivalentes de outros catálogos. Consulte [as fontes das fotos](assets/CREDITOS.md). Os nomes e preços continuam fictícios.
