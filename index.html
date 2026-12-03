@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#163de0" />
+    <meta name="description" content="Loja fictícia de calçados para um projeto escolar: catálogo, filtros, favoritos e sacola demonstrativa." />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Passo Leve — Sua próxima venda começa aqui | Conceito</title>
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxNjNkZTAiLz48dGV4dCB4PSIzMiIgeT0iMzkiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjI1IiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiPlBMPC90ZXh0Pjwvc3ZnPg==" type="image/svg+xml" />
+    <style>
+:root{--blue:#163de0;--blue-dark:#102ca9;--ink:#17191c;--muted:#686b71;--cream:#f9f8f4;--canvas:#fdfcf9;--stroke:#e8e8e6;--lime:#e7f48a;--white:#fff;--radius:20px;--shadow:0 20px 70px rgba(24,39,87,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}img,svg{display:block;max-width:100%}[hidden]{display:none!important}::selection{background:#c9dcff;color:#112585}.container{width:min(1376px,calc(100% - 80px));margin:auto}.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.skip-link{position:absolute;left:14px;top:-100px;padding:12px 18px;background:var(--blue);color:#fff;z-index:200}.skip-link:focus{top:12px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ff9633;outline-offset:4px}
+.topbar{background:var(--blue);color:#fff;font-size:12px;letter-spacing:.035em}.topbar-inner{min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:20px}.topbar .sparkle{margin-right:7px;font-size:16px}.topbar a{border-bottom:1px solid #ffffff70;padding-bottom:2px}.topbar a span{padding-left:4px}.topbar-middle{opacity:.85}
+.header{background:#fff;position:relative;z-index:50;border-bottom:1px solid #e9e9e8}.header-inner{min-height:91px;display:flex;gap:42px;align-items:center}.logo{display:inline-flex;align-items:center;gap:10px;flex-shrink:0}.logo-symbol{height:35px;width:35px;background:var(--blue);border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.logo-symbol span{width:6px;height:18px;background:#fff;border-radius:3px;position:absolute;transform:rotate(-30deg)}.logo-symbol span:first-child{left:9px;top:9px}.logo-symbol span:nth-child(2){left:15px;top:9px;height:25px;background:#d6e5ff}.logo-symbol span:last-child{left:21px;top:9px}.logo-words{font-size:25px;letter-spacing:-1.8px;font-weight:850;line-height:.83;color:#202125}.logo-words>span{color:var(--blue)}.logo-words small{display:block;font-size:7.4px;letter-spacing:2.45px;font-weight:800;margin-top:8px;color:#717581}
+.search{display:flex;align-items:center;background:#f6f7f8;border:1px solid #eef0f1;border-radius:100px;padding:5px 6px 5px 18px;gap:12px}.search-desktop{flex:1;max-width:640px;margin-left:auto}.search .icon{width:19px;height:19px;stroke:#92969c;stroke-width:2;fill:none;flex-shrink:0}.search input{border:0;outline:0;background:transparent;flex:1;min-width:0;font-size:12.5px;color:var(--ink)}.search input::placeholder{color:#969ba2}.search-submit{background:var(--ink);border:0;border-radius:100px;color:#fff;padding:11px 20px;font-size:12px;font-weight:700}.header-actions{margin-left:auto;display:flex;align-items:center;gap:22px}.header-link{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}.header-link .icon,.icon-button .icon{width:22px;height:22px;stroke:var(--ink);stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}.icon-button{position:relative;background:transparent;border:none;padding:6px;display:flex;align-items:center;justify-content:center}.counter{position:absolute;top:-5px;right:-6px;width:17px;height:17px;border-radius:100%;background:var(--blue);color:#fff;font-size:10px;line-height:17px;font-weight:800;text-align:center}.counter-hidden{display:none}.mobile-menu-button,.mobile-search-wrap{display:none!important}.nav{display:flex;gap:37px;min-height:49px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.005em}.nav a{transition:color .2s}.nav a:hover{color:var(--blue)}.nav-highlight{color:var(--blue)}.nav-sale{color:#e25348}.tiny-star{font-size:10px}.nav .nav-last{margin-left:auto;color:#555b67}.mobile-menu{display:none}
+.hero{background:#f5f4ef;overflow:hidden}.hero-layout{display:grid;grid-template-columns:45% 55%;min-height:611px;position:relative}.hero-copy{padding:105px 12px 96px 0;position:relative;z-index:3}.eyebrow,.overline{font-size:11px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}.eyebrow{display:flex;align-items:center;gap:11px}.eyebrow-line{width:24px;height:2px;background:var(--blue)}h1,h2,h3,p{margin-top:0}.hero h1{font-size:clamp(53px,5.1vw,84px);font-weight:790;letter-spacing:-.071em;line-height:1.02;max-width:700px;margin:25px 0 24px}.hero h1 em,.section h2 em,.story-copy h2 em,.how-intro h2 em,.last-cta h2 em{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.065em}.hero h1 em{color:var(--blue)}.hero-period{color:var(--blue)}.hero-copy>p{max-width:490px;font-size:16px;line-height:1.8;color:#666a70;margin-bottom:33px}.hero-buttons{display:flex;gap:11px;flex-wrap:wrap}.btn{min-height:51px;display:inline-flex;align-items:center;justify-content:space-between;gap:28px;padding:14px 24px;border:1px solid transparent;border-radius:6px;font-size:13px;font-weight:800;transition:transform .2s,background .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--blue);color:white;box-shadow:0 9px 22px rgba(22,61,224,.15)}.btn-primary:hover{background:var(--blue-dark)}.btn-outline{border-color:#babcc2;background:transparent}.btn-outline:hover{border-color:var(--blue);color:var(--blue)}.hero-note{display:flex;align-items:center;gap:14px;margin-top:45px;font-size:11px;color:#777c81}.hero-avatars{display:flex;padding-left:5px}.hero-avatars b{width:29px;height:29px;margin-left:-5px;border-radius:50%;background:#f3cfbc;border:2px solid #f5f4ef;text-align:center;line-height:26px;color:#774537}.hero-avatars b:nth-child(2){background:#d0e6d1;color:#296249}.hero-avatars b:nth-child(3){background:#c9d6f3;color:#2454a7}
+.hero-ticker{background:var(--lime);height:46px;overflow:hidden;display:flex;align-items:center}.ticker-content{min-width:max-content;display:flex;gap:31px;align-items:center;justify-content:center;margin:auto;color:#20311c;font-size:11px;font-weight:850;letter-spacing:.14em}.ticker-content i{font-size:17px;font-style:normal;color:var(--blue)}
+.benefit-bar{background:#fff;border-bottom:1px solid var(--stroke)}.benefit-bar-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:29px 0}.micro-benefit{display:flex;align-items:center;justify-content:center;gap:14px}.micro-benefit:not(:last-child){border-right:1px solid #e8e8e8}.micro-icon{height:44px;width:44px;flex-shrink:0;border-radius:14px;display:grid;place-items:center;background:#f0f3ff;color:var(--blue)}.micro-icon svg{height:22px;width:22px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}.micro-benefit strong,.micro-benefit small{display:block}.micro-benefit strong{font-size:12.5px;margin-bottom:6px}.micro-benefit small{font-size:11px;color:var(--muted)}
+.section{padding:105px 0}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:39px}.section h2,.story-copy h2,.how-intro h2,.last-cta h2{font-size:clamp(38px,4.1vw,61px);line-height:1.12;letter-spacing:-.06em;font-weight:760;margin:17px 0 0}.section h2 em,.story-copy h2 em{color:var(--blue)}.text-link{font-size:13px;font-weight:800;border-bottom:1px solid #b9bcd0;padding-bottom:8px;white-space:nowrap}.text-link span{color:var(--blue);font-size:17px;margin-left:19px}.text-link:hover{color:var(--blue)}
+.category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.category-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-width:0;height:330px;border:0;overflow:hidden;text-align:left;border-radius:12px;transition:transform .2s,box-shadow .2s}.category-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.cat-one{background:#dce5fe}.cat-two{background:#f9e8df}.cat-three{background:#efe5d7}.cat-four{background:#f5e2ec}.category-counter{padding:22px 22px 0;font-size:10px;color:#50535f;font-weight:800;letter-spacing:.11em;z-index:2}.category-card img{position:absolute;top:14%;left:-12%;width:125%;max-width:none;height:69%;object-fit:contain;filter:drop-shadow(0 14px 7px rgba(50,52,64,.07));transition:transform .3s}.category-card:hover img{transform:scale(1.07) rotate(-3deg)}.cat-two img{width:133%;left:-16%;top:16%}.cat-three img{top:18%;left:-14%}.cat-four img{width:120%;left:-10%;top:17%}.category-bottom{position:relative;z-index:2;display:flex;align-items:end;justify-content:space-between;padding:22px}.category-bottom strong,.category-bottom small{display:block}.category-bottom strong{font-size:26px;letter-spacing:-.05em;margin-bottom:4px}.category-bottom small{font-size:11px;color:#575a66}.category-arrow{height:36px;width:36px;border-radius:50%;display:grid;place-items:center;background:var(--white);font-size:17px;transition:background .2s}.category-card:hover .category-arrow{background:var(--lime)}
+.story-section{background:#f4f6ee;overflow:hidden}.story-layout{display:grid;grid-template-columns:52% 48%;min-height:560px}.story-visual{position:relative;min-height:520px}.story-bg-word{position:absolute;top:12%;left:-9%;font-size:320px;letter-spacing:-.14em;font-weight:950;line-height:1;color:#e2e8da;user-select:none}.story-visual img{position:absolute;width:105%;max-width:none;left:-14%;top:9%;transform:rotate(-7deg);filter:drop-shadow(0 16px 10px rgba(59,78,49,.09))}.story-orbit{position:absolute;bottom:50px;left:31%;font-size:11px;font-weight:900;color:#426b43;letter-spacing:.15em;transform:rotate(-7deg)}.story-copy{padding:104px 20px 85px 85px}.story-copy h2{max-width:490px}.story-copy>p{color:#6b6e73;font-size:14px;line-height:1.9;max-width:470px;margin:23px 0 27px}.story-points{display:grid;gap:15px;font-size:13px;font-weight:700}.story-points>div{display:flex;align-items:center;gap:12px}.story-check{display:inline-grid;place-items:center;width:22px;height:22px;background:#deedd6;color:#366b3f;border-radius:50%;font-weight:800}.story-link{display:inline-block;margin-top:30px}
+.products-section{background:#fff}.products-heading p{font-size:14px;color:var(--muted);margin:18px 0 0}.product-controls{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:27px}.filters{display:flex;flex-wrap:wrap;gap:10px}.filter{background:#f5f6f7;color:#4e535b;border:1px solid #eff0f2;border-radius:100px;font-size:12px;font-weight:700;padding:10px 21px;min-height:39px;transition:background .15s,color .15s}.filter:hover{background:#ebefff}.filter.active{background:var(--blue);border-color:var(--blue);color:#fff}.results-count{font-size:11px;color:#92959a;white-space:nowrap}.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:35px 16px}.product-card{min-width:0}.product-image-wrap{position:relative;height:290px;border-radius:11px;overflow:hidden;display:grid;place-items:center;background:#f1f3f6}.tone-blue{background:#e8ecf7}.tone-peach{background:#f6e6db}.tone-cream{background:#f4f0e6}.tone-sand{background:#eee4da}.tone-pink{background:#f4e8ee}.tone-lavender{background:#ece7f5}.tone-gray{background:#e7e9ec}.tone-green{background:#e8eee4}.product-image-wrap img{height:100%;width:115%;max-width:none;object-fit:contain;transition:transform .35s}.product-card:hover .product-image-wrap img{transform:scale(1.07)}.product-badge{position:absolute;left:15px;top:15px;z-index:2;background:#fff;border-radius:100px;font-size:9px;letter-spacing:.07em;font-weight:900;text-transform:uppercase;padding:8px 12px}.product-favorite{position:absolute;z-index:3;right:13px;top:13px;height:33px;width:33px;border-radius:50%;border:0;background:#ffffffdd;display:grid;place-items:center;box-shadow:0 3px 9px #00000005}.product-favorite svg{width:17px;height:17px;stroke:#252525;stroke-width:1.7;fill:none}.product-favorite.is-favorite svg{stroke:#e44b59;fill:#e44b59}.product-quick{position:absolute;bottom:12px;left:12px;right:12px;z-index:2;border:0;border-radius:7px;background:#fff;padding:13px 10px;font-size:11px;font-weight:900;color:var(--ink);opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s}.product-card:hover .product-quick,.product-quick:focus-visible{opacity:1;transform:translateY(0)}.product-details{padding:15px 2px}.product-group{font-size:10px;color:#93979c;letter-spacing:.09em;text-transform:uppercase;font-weight:850}.product-name{font-size:14px;font-weight:800;letter-spacing:-.02em;margin:6px 0 8px}.product-price{font-size:16px;font-weight:850}.product-price small{font-size:10px;color:#92969a;font-weight:500;margin-left:5px}.disclaimer{display:flex;align-items:start;gap:8px;font-size:11px;color:#848990;margin:30px 0 0;line-height:1.7}.disclaimer a{color:var(--blue);text-decoration:underline}.disclaimer strong{font-weight:800}.centered-link{text-align:center;margin-top:28px}.empty-products{padding:60px 20px;text-align:center;background:#f6f7f8;border-radius:12px}.empty-products p{color:var(--muted)}
+.how-section{background:#15213a;color:#fff;padding:100px 0 44px;overflow:hidden}.how-layout{display:grid;grid-template-columns:35% 65%;gap:40px}.how-intro{padding-top:22px}.how-intro .overline{color:var(--lime)}.how-intro h2{font-size:clamp(38px,3.8vw,55px);max-width:410px;margin-top:24px}.how-intro h2 em{color:var(--lime)}.how-intro p{font-size:13px;line-height:1.9;max-width:365px;color:#bec5d2;margin:28px 0}.btn-light{color:#162137;background:var(--lime)}.btn-light:hover{background:#f2fbb7}.how-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.how-cards article{min-height:300px;padding:28px 21px 24px;border:1px solid #45506a;background:#1d2c4b;border-radius:12px;display:flex;flex-direction:column}.how-index{font-size:11px;color:#8190ad;font-weight:800}.how-icon{font-size:34px;font-weight:500;color:var(--lime);margin:38px 0 27px}.how-cards h3{font-size:17px;line-height:1.35;letter-spacing:-.035em;margin:0 0 12px}.how-cards p{font-size:11.5px;line-height:1.8;color:#b8c2d0;margin-bottom:0}.terms-note{font-size:11px;color:#8999b6;text-align:right;margin-top:38px}
+.last-cta{background:#edf2ff;overflow:hidden}.last-cta-inner{min-height:340px;position:relative;display:flex;justify-content:space-between;gap:40px;align-items:center}.last-cta h2{font-size:clamp(38px,4vw,58px);max-width:760px;margin:20px 0}.last-cta h2 em{color:var(--blue)}.last-cta p{color:#677180;font-size:13px}.cta-button{flex-shrink:0;position:relative;z-index:2}.cta-decoration{position:absolute;right:7%;top:-44px;font-size:350px;color:#dbe6ff;z-index:0;line-height:1}
+.footer{background:#fff}.footer-main{padding:72px 0;display:grid;grid-template-columns:2.2fr 1fr 1.1fr 1.3fr;gap:30px}.footer-brand p{font-size:12px;color:#858a90;line-height:1.8;max-width:230px;margin-top:25px}.footer-col{display:flex;flex-direction:column;align-items:start;gap:13px;font-size:12px;color:#85898f}.footer-col strong{font-size:12px;color:var(--ink);margin-bottom:8px}.footer-col a:hover{color:var(--blue)}.footer-bottom{display:flex;align-items:center;gap:20px;justify-content:space-between;border-top:1px solid var(--stroke);padding:27px 0;font-size:10px;color:#9b9fa6}.footer-bottom a{font-weight:800;color:#4c515d}
+.overlay{position:fixed;inset:0;background:#10192780;z-index:100}.drawer{position:fixed;right:0;top:0;bottom:0;width:min(450px,100vw);background:white;z-index:101;display:flex;flex-direction:column;box-shadow:-12px 0 60px #0003;overflow:hidden}.drawer-top{padding:31px 30px 20px;display:flex;align-items:start;justify-content:space-between;gap:20px;border-bottom:1px solid var(--stroke)}.drawer-top h2{font-size:30px;letter-spacing:-.05em;margin:9px 0 0}.close-drawer{background:#f4f5f6;border:0;border-radius:50%;height:38px;width:38px;font-size:29px;line-height:38px}.drawer-intro{font-size:12px;line-height:1.7;color:#838994;padding:18px 30px 0;margin:0}.drawer-items{flex:1;overflow:auto;padding:10px 30px}.drawer-item{display:flex;align-items:center;gap:10px;border-bottom:1px solid #f0f1f1;padding:15px 0}.drawer-item img{width:82px;height:74px;background:#f4f4f2;border-radius:8px}.drawer-item-details{flex:1}.drawer-item-details b,.drawer-item-details small,.drawer-item-details span{display:block}.drawer-item-details b{font-size:13px}.drawer-item-details small{font-size:10px;color:#92969b;margin:4px 0}.drawer-item-details span{font-size:13px;font-weight:800}.drawer-item button{background:transparent;color:#9b9da2;border:0;font-size:20px}.drawer-empty{text-align:center;padding:90px 20px;color:#858994;font-size:13px;line-height:1.7}.drawer-empty b{display:block;font-size:18px;color:var(--ink);margin-bottom:10px}.drawer-empty-icon{width:65px;height:65px;margin:0 auto 22px;border-radius:50%;background:#f0f3ff;color:var(--blue);display:grid;place-items:center;font-size:30px}.drawer-bottom{border-top:1px solid var(--stroke);padding:22px 30px 26px}.drawer-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:19px;font-size:13px}.drawer-total strong{font-size:19px}.drawer-visit{width:100%}.drawer-bottom small{color:#93979c;font-size:10px;line-height:1.6;display:block;margin-top:12px}.toast{position:fixed;left:50%;bottom:28px;z-index:200;transform:translate(-50%,15px);opacity:0;pointer-events:none;min-width:200px;text-align:center;max-width:calc(100% - 32px);background:#1b2030;color:white;border-radius:8px;box-shadow:0 18px 40px #0004;padding:14px 22px;font-size:12px;font-weight:800;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}.body-locked{overflow:hidden}
+@media(max-width:1140px){.container{width:min(100% - 56px,1376px)}.header-inner{gap:20px}.search-desktop{max-width:450px}.header-actions{gap:13px}.nav{gap:22px}.hero-layout{grid-template-columns:48% 52%;min-height:560px}.hero h1{font-size:clamp(50px,6vw,73px)}.story-copy{padding-left:55px}.product-image-wrap{height:260px}.how-layout{grid-template-columns:30% 70%;gap:22px}.how-cards article{padding:24px 16px}.how-intro h2{font-size:44px}}
+@media(max-width:850px){.container{width:calc(100% - 40px)}.topbar-middle{display:none}.header-inner{min-height:72px}.search-desktop{display:none}.mobile-search-wrap{display:block!important;padding-bottom:13px}.search-mobile{width:100%;min-height:44px}.search-mobile button{border:0;background:transparent;color:var(--blue);font-weight:900;font-size:20px;margin-right:6px}.header-link.account span{display:none}.header-actions{margin-left:auto;gap:11px}.nav{display:none}.mobile-menu-button{display:flex!important}.mobile-menu{display:flex;flex-direction:column;gap:0;padding:10px 20px 22px;background:#fff;border-top:1px solid var(--stroke);box-shadow:0 16px 20px #0000000d}.mobile-menu a{padding:14px 5px;font-size:13px;font-weight:700;border-bottom:1px solid #f1f1f1}.hero-layout{grid-template-columns:1fr;min-height:auto}.hero-copy{padding:60px 0 20px}.hero h1{font-size:clamp(53px,9vw,84px);max-width:680px}.hero-copy>p{font-size:14px;max-width:610px}.hero-note{margin-top:23px}.benefit-bar-grid{padding:25px 0;gap:10px}.micro-benefit{align-items:start}.micro-icon{width:35px;height:35px}.micro-benefit strong{font-size:11px}.micro-benefit small{font-size:10px}.section{padding:77px 0}.category-grid{grid-template-columns:repeat(2,1fr)}.category-card{height:340px}.story-layout{grid-template-columns:1fr}.story-visual{min-height:390px}.story-bg-word{font-size:260px;left:0;top:4%}.story-visual img{width:85%;left:6%;top:-4%}.story-copy{padding:0 0 70px}.story-orbit{bottom:6px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 15px}.product-image-wrap{height:320px}.product-quick{opacity:1;transform:none;bottom:9px;left:9px;right:9px;padding:10px}.how-layout{grid-template-columns:1fr;gap:50px}.how-intro h2{max-width:600px}.how-intro p{max-width:590px}.footer-main{grid-template-columns:1.6fr 1fr 1fr;row-gap:36px}.footer-col:last-child{grid-column:2/4}.last-cta-inner{min-height:350px}.cta-decoration{right:-5%}}
+@media(max-width:560px){.container{width:calc(100% - 32px)}.topbar{font-size:10px}.topbar-inner{min-height:34px}.topbar a{font-size:10px}.header-inner{min-height:72px}.logo-words{font-size:22px}.logo-symbol{width:33px;height:33px}.header-actions{gap:5px}.header-link.account{display:none}.icon-button .icon{width:21px;height:21px}.mobile-search-wrap{padding-bottom:11px}.hero-copy{padding:50px 0 12px}.eyebrow,.overline{font-size:9px}.hero h1{font-size:clamp(52px,11.4vw,72px);line-height:1.02;letter-spacing:-.075em;margin:21px 0}.hero-copy>p{font-size:14px;line-height:1.7;margin-bottom:25px}.hero-buttons{gap:9px}.hero-buttons .btn{width:100%;min-height:48px;justify-content:center;gap:18px}.hero-buttons .btn-outline{display:none}.hero-note{font-size:10px}.hero-ticker{height:39px}.ticker-content{font-size:9px;gap:18px}.benefit-bar-grid{grid-template-columns:1fr;gap:0;padding:7px 0}.micro-benefit{justify-content:start;padding:13px 3px;align-items:center}.micro-benefit:not(:last-child){border-right:0;border-bottom:1px solid #eee}.micro-benefit strong{font-size:12px;margin-bottom:4px}.micro-benefit small{font-size:10px}.section{padding:64px 0}.section-heading{align-items:start;margin-bottom:26px}.section h2,.story-copy h2,.last-cta h2{font-size:clamp(39px,10.5vw,50px)}.categories-heading .text-link{display:none}.category-grid{gap:11px}.category-card{height:246px;border-radius:11px}.category-counter{padding:16px 13px 0;font-size:8px;letter-spacing:.035em}.category-card img{top:18%;height:60%;width:136%;left:-18%}.cat-two img{width:148%;left:-24%}.cat-three img{width:144%;left:-22%}.cat-four img{width:138%;left:-19%}.category-bottom{padding:13px}.category-bottom strong{font-size:20px}.category-bottom small{font-size:9px;line-height:1.3;max-width:135px}.category-arrow{width:27px;height:27px;flex-shrink:0}.story-visual{min-height:280px}.story-bg-word{font-size:180px;top:3%;left:-6%}.story-visual img{width:115%;left:-14%;top:0}.story-orbit{bottom:8px;left:21%;font-size:8px}.story-copy{padding:13px 0 61px}.story-copy>p{font-size:13px;line-height:1.75}.products-heading p{font-size:12px}.desktop-text-link{display:none}.product-controls{align-items:start;flex-direction:column;margin-bottom:22px;gap:10px}.filters{gap:6px}.filter{font-size:10px;min-height:33px;padding:8px 14px}.product-grid{gap:20px 10px}.product-image-wrap{height:209px;border-radius:8px}.product-badge{font-size:8px;top:9px;left:9px;padding:7px 9px}.product-favorite{top:8px;right:8px;width:28px;height:28px}.product-card .product-quick{font-size:9px;padding:9px 4px}.product-details{padding:12px 1px}.product-group{font-size:8px}.product-name{font-size:12px;line-height:1.25;min-height:28px}.product-price{font-size:14px}.product-price small{font-size:9px;margin-left:0;display:block;margin-top:4px}.disclaimer{font-size:10px;line-height:1.6}.how-section{padding:66px 0 32px}.how-layout{gap:35px}.how-intro{padding-top:0}.how-intro h2{font-size:42px}.how-cards{grid-template-columns:1fr}.how-cards article{min-height:0;padding:22px}.how-icon{margin:22px 0;font-size:26px}.how-cards h3{font-size:17px}.how-cards p{font-size:12px}.terms-note{margin-top:26px;text-align:left}.last-cta-inner{min-height:370px;display:flex;flex-direction:column;align-items:start;justify-content:center;gap:13px;padding:55px 0}.last-cta h2{font-size:44px}.last-cta p{font-size:12px}.cta-decoration{right:-29%;font-size:270px;top:0}.footer-main{grid-template-columns:1fr 1fr;padding:51px 0;gap:35px}.footer-brand{grid-column:1/3}.footer-col:last-child{grid-column:1/3}.footer-bottom{flex-wrap:wrap;font-size:10px;padding:21px 0}.footer-bottom span:nth-child(2){display:none}.drawer-top,.drawer-intro,.drawer-items,.drawer-bottom{padding-left:21px;padding-right:21px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Integração pública opcional: imagens reais, quando o backend conseguir ler a vitrine. */
+.catalog-state{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:-3px 0 20px;font-size:11px;color:#777f8b}
+.catalog-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#b6bbc4;flex:none}
+.catalog-dot.is-live{background:#23a56a}
+.catalog-update{margin-left:auto;border:1px solid #dbe2f0;background:white;color:#1539bd;border-radius:7px;padding:7px 10px;font-size:11px;font-weight:800;cursor:pointer}
+.catalog-update:hover{background:#edf3ff}
+.product-image-wrap.remote-photo img{object-fit:contain;max-height:88%;width:91%;margin:0 auto;display:block}
+.product-quick[href]{text-align:center;text-decoration:none}
+.category-card.category-live-photo img{object-fit:contain;max-width:93%;height:69%;top:12%;left:3%;width:93%;mix-blend-mode:multiply}
+.story-visual.story-live-photo img{object-fit:contain;width:84%;height:85%;left:8%;top:4%;mix-blend-mode:multiply}
+@media(max-width:560px){.catalog-state{align-items:flex-start;font-size:10px}.catalog-update{margin-left:0}}
+
+/* As seções de destaque e categorias continuam visíveis mesmo sem a API externa. */
+
+
+
+
+
+
+/* Pacote mínimo empregabilidade: buscas populares, faixas, oficial, footer */
+.price-filters{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px;font-size:12px;color:#4e535b}
+.price-label{font-size:11px;font-weight:800;color:#92959a;margin-right:2px}
+.price-chip{background:#f5f6f7;color:#4e535b;border:1px solid #eff0f2;border-radius:100px;font-size:12px;font-weight:700;padding:8px 16px;min-height:36px}
+.price-chip:hover{background:#ebefff}
+.price-chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.price-note{font-size:11px;color:#92959a;margin-left:auto}
+.price-note a{color:var(--blue);font-weight:800;border-bottom:1px solid #b9bcd0}
+.popular-searches{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.popular-label,.official-label{font-size:11px;font-weight:800;color:#92959a;margin-right:4px}
+.popular-searches button{background:#fff;border:1px solid #e5e7ef;border-radius:100px;font-size:11px;font-weight:700;color:#4e535b;padding:7px 13px}
+.popular-searches button:hover{border-color:var(--blue);color:var(--blue)}
+.official-categories{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.official-categories a{background:#f6f7f9;border:1px dashed #c9cede;border-radius:100px;font-size:11px;font-weight:700;color:#555b67;padding:7px 13px}
+.official-categories a em{font-style:normal;font-size:9px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);border:1px solid #b9c4f5;border-radius:100px;padding:2px 6px;margin-left:6px}
+.official-categories a:hover{border-color:var(--blue);color:var(--blue)}
+.empty-products{text-align:center;padding:40px 20px;border:1px dashed #d5d8e0;border-radius:12px;background:#fafbfc}
+.empty-products h3{font-size:22px;letter-spacing:-.03em;margin:0 0 10px}
+.empty-products p{font-size:13px;color:var(--muted);max-width:520px;margin:0 auto 20px;line-height:1.7}
+.empty-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.footer-main{grid-template-columns:2fr 1fr 1.1fr 1.3fr 1.3fr}
+.footer-concept{margin-top:12px;font-size:11px;color:#a0a4ab}
+@media(max-width:1140px){.footer-main{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:560px){.footer-main{grid-template-columns:1fr 1fr}.price-note{margin-left:0;width:100%}}
+
+/* Entrada: produto inteiro, composição contida e informação fora da foto. */
+.hero-layout{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:64px;align-items:center;min-height:650px;padding-top:48px;padding-bottom:48px}
+.hero-copy{padding:32px 0;min-width:0}
+.hero h1{font-size:clamp(48px,4.7vw,72px);line-height:1.06;letter-spacing:-.04em;margin:0 0 24px;max-width:540px;text-wrap:balance}
+.hero h1 em{letter-spacing:-.04em}
+.hero-copy>p{font-size:15px;line-height:1.75;max-width:400px;margin-bottom:28px;color:#555b61}
+.hero-note{margin-top:28px;color:#555b61;line-height:1.6}
+.hero-avatars{display:none}
+.hero-buttons{gap:12px}
+.hero-buttons .btn{padding:14px 18px;gap:16px}
+.hero-stage{width:88%;height:auto;margin:0 auto;align-self:center;min-width:0;position:relative}
+.hero-stage::before{display:none}
+.hero-photo-frame{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1;min-height:0;border-radius:16px;background:#edf0f5;overflow:hidden;box-shadow:none;display:block}
+.hero-photo-frame::before,.hero-photo-frame::after{display:none}
+.hero-shoe,.hero-stage.hero-live-photo .hero-shoe{display:block;position:absolute;inset:0;left:0;top:0;width:100%;height:100%;max-width:100%;padding:0;object-fit:cover;transform:none;filter:none;animation:none}
+.hero-stage.hero-live-photo .hero-photo-frame{background:transparent}
+.hero-placeholder{position:absolute;inset:0;display:grid;place-items:center;background:#edf0f5}
+.hero-placeholder span{display:grid;place-items:center;width:40%;aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,#fafbff,#e2e9ff);color:var(--blue);font-size:clamp(48px,6vw,88px);font-weight:850;letter-spacing:-.04em;box-shadow:0 16px 38px #26396012,inset 0 0 0 1px #fff}
+.hero-stage.hero-live-photo .hero-placeholder{display:none}
+.hero-stage.hero-photo-loading .hero-placeholder span{animation:photo-pulse 1.8s ease-in-out infinite}
+@keyframes photo-pulse{50%{opacity:.45}}
+.hero-loading,.hero-stage.hero-live-photo .hero-loading{position:absolute;top:20px;left:20px;z-index:4;background:#f1f3f6;color:#4a515a;border-radius:6px;padding:8px 10px;font-size:11px;font-weight:600;letter-spacing:0}
+.hero-sticker{position:absolute;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;background:var(--blue);color:#fff;width:96px;height:96px;right:20px;top:auto;bottom:112px;box-shadow:none;transform:rotate(8deg);pointer-events:none}
+.hero-sticker span,.hero-sticker strong{font-size:29px;line-height:.87;letter-spacing:-.04em}
+.hero-sticker span{font-family:Georgia,serif;font-style:italic;font-weight:400}
+.hero-sticker strong{font-weight:900}
+.hero-sticker small{font-size:6px;letter-spacing:.08em;margin-top:8px}
+.hero-product-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 2px 0;min-height:88px}
+.hero-glass{position:static;margin:0;padding:0;min-width:0;background:none;backdrop-filter:none;border-radius:0;flex:1}
+.hero-glass strong{display:block;font-size:18px;line-height:1.35;letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere}
+.hero-glass span{display:block;font-size:12px;line-height:1.5;color:#555b61;margin-top:5px}
+.hero-controls{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.hero-controls button{display:grid;place-items:center;width:40px;height:44px;border:1px solid #d3d5d9;border-radius:6px;background:transparent;color:var(--ink);transition:background .2s,color .2s}
+.hero-controls button:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.hero-controls button:disabled{opacity:.4;cursor:default}
+.hero-controls svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#hero-counter{font-size:11px;font-variant-numeric:tabular-nums;min-width:50px;text-align:center;color:#555b61}
+@media(max-width:1140px) and (min-width:851px){.hero-layout{gap:32px;min-height:600px}.hero-photo-frame{height:auto}.hero-product-bar{flex-wrap:wrap}.hero-glass{flex-basis:100%}.hero-sticker{bottom:166px}.hero-buttons .btn{font-size:12px}}
+@media(max-width:850px){.hero-layout{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:44px;padding-bottom:36px}.hero-copy{padding:0}.hero h1{max-width:620px;font-size:60px}.hero-copy>p{max-width:560px}.hero-photo-frame{height:auto}.hero-stage{height:auto}.hero-sticker{bottom:104px}}
+@media(max-width:560px){.hero-layout{gap:24px;padding-top:36px;padding-bottom:28px}.hero h1{font-size:clamp(40px,10vw,54px);letter-spacing:-.04em;margin:0 0 18px}.hero-copy>p{font-size:14px;margin-bottom:22px}.hero-note{margin-top:16px;font-size:11px}.hero-buttons .btn-outline{display:inline-flex}.hero-buttons .btn{min-height:46px;justify-content:space-between}.hero-photo-frame{height:auto;border-radius:12px}.hero-shoe,.hero-stage.hero-live-photo .hero-shoe{padding:0}.hero-loading,.hero-stage.hero-live-photo .hero-loading{top:14px;left:14px;font-size:10px}.hero-sticker{width:76px;height:76px;right:14px;bottom:154px}.hero-sticker span,.hero-sticker strong{font-size:24px}.hero-sticker small{font-size:5px}.hero-product-bar{align-items:start;flex-wrap:wrap;gap:14px;padding-top:18px}.hero-glass{flex-basis:100%}.hero-glass strong{font-size:17px}.hero-controls{width:100%;justify-content:flex-end}.hero-controls button{width:44px}.hero-controls #hero-pause{margin-left:6px}}
+
+/* Categorias tipográficas: esconde ilustração feia, mostra só foto real */
+.category-card img{display:none}
+.category-card.category-live-photo img{display:block}
+.category-card::after{position:absolute;top:32%;left:0;right:0;text-align:center;font-size:110px;font-weight:950;letter-spacing:-.08em;color:#00000010;user-select:none;pointer-events:none}
+.category-card[data-category="Tênis"]::after{content:"TN"}
+.category-card[data-category="Feminino"]::after{content:"FE"}
+.category-card[data-category="Masculino"]::after{content:"MA"}
+.category-card[data-category="Infantil"]::after{content:"IN"}
+.category-card.category-live-photo::after{display:none}
+
+/* Produtos sem desenho feio: monograma + shimmer até foto real */
+.product-image-wrap{background:#eef0f4}
+.story-visual img{display:none}
+.story-visual.story-live-photo img{display:block}
+.product-image-wrap.remote-photo img{display:block}
+.product-mono{height:150px;width:150px;border-radius:50%;display:grid;place-items:center;font-size:52px;font-weight:950;letter-spacing:-.05em;color:#163de0;background:linear-gradient(135deg,#fff,#dfe7ff);box-shadow:inset 0 0 0 1px #ffffff,0 14px 30px rgba(22,61,224,.12)}
+.product-image-wrap{position:relative;overflow:hidden}
+.product-image-wrap:not(.remote-photo)::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff70 50%,transparent 70%);animation:shimmer 2.8s infinite;pointer-events:none}
+@keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+.hero-stage.hero-local-photo .hero-placeholder{display:none}
+.hero-stage.hero-local-photo .hero-shoe{object-fit:contain;padding:7%;background:#edf0f5}
+
+</style>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span><span class="sparkle">✦</span> Atacado sortido, do seu jeito</span>
+        <span class="topbar-middle">Mix livre • Mais opções para revender</span>
+        <a href="#como-funciona">Conheça a coleção <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <header class="header" id="inicio">
+      <div class="container header-inner">
+        <a class="logo" href="#inicio" aria-label="Passo Leve — voltar ao início">
+          <span class="logo-symbol" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="logo-words">passo<span>leve</span><small>CALÇADOS E ESTILO</small></span>
+        </a>
+        <form class="search search-desktop" id="search-desktop" role="search">
+          <label for="search-field" class="sr-only">Buscar calçados no catálogo ilustrativo</label>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="search-field" type="search" placeholder="O que você procura hoje? Tênis, sandália, infantil..." autocomplete="off" />
+          <button type="submit" class="search-submit" aria-label="Buscar no catálogo ilustrativo">Buscar</button>
+        </form>
+        <div class="header-actions">
+          <a class="header-link account" href="#como-funciona" aria-label="Sobre o projeto escolar">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+            <span>Sobre</span>
+          </a>
+          <button type="button" class="icon-button favorites-button" aria-label="Ver produtos favoritos" id="favorites-button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 5.8a5.1 5.1 0 0 0-7.2 0L12 7.1l-1.3-1.3a5.1 5.1 0 0 0-7.2 7.2L12 21l8.5-8a5.1 5.1 0 0 0 0-7.2Z"/></svg>
+            <span class="counter counter-hidden" id="favorites-count">0</span>
+          </button>
+          <button type="button" class="icon-button cart-button" aria-label="Abrir sacola demonstrativa" id="cart-button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+            <span class="counter" id="cart-count">0</span>
+          </button>
+          <button type="button" class="icon-button mobile-menu-button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu" id="mobile-menu-button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="container mobile-search-wrap">
+        <form class="search search-mobile" id="search-mobile" role="search">
+          <label for="search-mobile-field" class="sr-only">Buscar calçados</label>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="search-mobile-field" type="search" placeholder="Encontre tênis, sandálias, infantil..." />
+          <button type="submit" aria-label="Buscar">↗</button>
+        </form>
+      </div>
+      <nav class="nav container" aria-label="Navegação principal">
+        <a href="#colecao" class="nav-highlight">Novidades <span class="tiny-star">✦</span></a>
+        <a href="#colecao" data-category-link="Feminino">Feminino</a>
+        <a href="#colecao" data-category-link="Masculino">Masculino</a>
+        <a href="#colecao" data-category-link="Infantil">Infantil</a>
+        <a href="#colecao" data-category-link="Tênis">Tênis</a>
+        <a href="#colecao" class="nav-sale">Ofertas</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#colecao" class="nav-last">Catálogo de calçados <span aria-hidden="true">↗</span></a>
+      </nav>
+      <nav id="mobile-menu" class="mobile-menu" aria-label="Navegação mobile" hidden>
+        <a href="#colecao">Novidades</a>
+        <a href="#colecao" data-category-link="Feminino">Feminino</a>
+        <a href="#colecao" data-category-link="Masculino">Masculino</a>
+        <a href="#colecao" data-category-link="Infantil">Infantil</a>
+        <a href="#colecao" data-category-link="Tênis">Tênis</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#colecao">Abrir catálogo ↗</a>
+      </nav>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero" id="destaque" aria-labelledby="hero-title">
+        <div class="container hero-layout">
+          <div class="hero-copy">
+            <h1 id="hero-title">Sua próxima <em>venda</em> começa aqui<span class="hero-period">.</span></h1>
+            <p>Mais variedade para sua vitrine, liberdade para montar seu mix e oportunidades para fazer seu negócio acontecer.</p>
+            <div class="hero-buttons">
+              <a href="#colecao" class="btn btn-primary">Explorar coleção <span aria-hidden="true">↗</span></a>
+              <a href="#como-funciona" class="btn btn-outline">Conheça as vantagens <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="hero-note"><span class="hero-avatars" aria-hidden="true"><b>✦</b><b>♥</b><b>↗</b></span><span>Um jeito mais livre de escolher o que vender.</span></div>
+          </div>
+          <div class="hero-stage">
+            <div class="hero-photo-frame" id="hero-frame">
+              <div class="hero-loading" id="hero-loading"><span id="hero-loading-text">Vitrine ilustrativa</span></div>
+              <div class="hero-placeholder" aria-hidden="true"><span id="hero-monogram">PL</span></div>
+              <img class="hero-shoe" alt="" fetchpriority="high" hidden />
+            </div>
+            <div class="hero-sticker" aria-label="Atacado sortido, sem grade fechada"><span>mix</span><strong>livre</strong><small>ATACADO SORTIDO</small></div>
+            <div class="hero-product-bar">
+              <div class="hero-glass" aria-live="off"><strong id="hero-product-name">Tênis Soft Classic</strong><span id="hero-product-meta">Vitrine ilustrativa</span></div>
+              <div class="hero-controls" aria-label="Navegar pelos produtos em destaque">
+                <button type="button" id="hero-prev" aria-label="Produto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+                <span id="hero-counter">01 / 05</span>
+                <button type="button" id="hero-next" aria-label="Próximo produto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+                <button type="button" id="hero-pause" aria-label="Pausar troca automática" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-ticker" aria-label="Destaques"><div class="ticker-content"><span>ESCOLHA DIFERENTES MODELOS</span><i>✳</i><span>MONTE SEU MIX</span><i>✳</i><span>VENDA DO SEU JEITO</span><i>✳</i><span>EXPLORE A COLEÇÃO</span><i>✳</i><span>ESCOLHA DIFERENTES MODELOS</span><i>✳</i><span>MONTE SEU MIX</span></div></div>
+      </section>
+
+      <section class="benefit-bar" aria-label="Vantagens da Passo Leve">
+        <div class="container benefit-bar-grid">
+          <div class="micro-benefit"><div class="micro-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M5 7v12h14V7M8 7V4h8v3M12 9v8M8 13h8"/></svg></div><div><strong>Atacado sortido</strong><small>Misture modelos sem grade fechada</small></div></div>
+          <div class="micro-benefit"><div class="micro-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 7M4 4v6h6M12 7v5l4 2"/></svg></div><div><strong>Trocas em até 90 dias*</strong><small>Mais flexibilidade para sua revenda</small></div></div>
+          <div class="micro-benefit"><div class="micro-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M9 15h6"/></svg></div><div><strong>Sua loja digital</strong><small>Uma vitrine online para vender mais</small></div></div>
+        </div>
+      </section>
+
+      <section class="section categories-section" id="categorias" aria-labelledby="categories-title">
+        <div class="container">
+          <div class="section-heading categories-heading">
+            <div><span class="overline">EXPLORE POR ESTILO</span><h2 id="categories-title">A próxima tendência<br /><em>está por aqui.</em></h2></div>
+            <a href="#colecao" class="text-link">Ver toda a coleção <span>↗</span></a>
+          </div>
+          <div class="category-grid">
+            <button class="category-card cat-one" type="button" data-category="Tênis" aria-label="Ver produtos da categoria tênis"><span class="category-counter">01 / ESPORTIVOS</span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IklsdXN0cmHDp8OjbyBkZSB0w6puaXMgY2FzdWFsIj4KICAgIDxkZWZzPgogICAgICA8bGluZWFyR3JhZGllbnQgaWQ9InVwcGVyIiB4MT0iMCIgeTE9IjAiIHgyPSIuNyIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlOGVmZmYiLz48c3RvcCBvZmZzZXQ9Ii41NyIgc3RvcC1jb2xvcj0iI2M4ZDdmYiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI4NDVhMCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2lkZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2VmZjJmMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M5YzhjNCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icGF0Y2giIHgxPSIwIiB5MT0iMCIgeDI9Ii44IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzgxOTlkYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI4NDVhMCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxmaWx0ZXIgaWQ9InNoYWRvdyI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTUiLz48L2ZpbHRlcj4KICAgICAgPHBhdHRlcm4gaWQ9ImdyYWluIiB3aWR0aD0iMTMiIGhlaWdodD0iMTMiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIuOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE0Ii8+PC9wYXR0ZXJuPgogICAgPC9kZWZzPgogICAgPGVsbGlwc2UgY3g9IjQ5MyIgY3k9IjQ3MyIgcng9IjM1NyIgcnk9IjMxIiBmaWxsPSIjNDAzZjQ2IiBvcGFjaXR5PSIuMTYiIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1LC03KSByb3RhdGUoLTEwIDUwNSAyOTgpIj4KICAgICAgPHBhdGggZD0iTTEwMSAzNDggUTEyNSAzMzMgMTU0IDMyNiBMMjQ5IDI5MCBMMzEzIDIxNiBRMzQxIDE3NiAzODQgMTc5IEw0NTAgMTg5IFE0ODcgMTkzIDUyNiAyMzUgTDYyOCAzMDYgUTY4NSAzMzIgNzM3IDMzMiBRNzkzIDMyOCA4MjUgMzQ3IFE4NTMgMzYyIDg1NiAzODkgTDg1MCA0MTYgUTg0MCA0NDMgNzg3IDQ0NyBMMjA1IDQ1NCBRMTIyIDQ1MSA5MiA0MjEgUTc1IDM5OCAxMDEgMzQ4WiIgZmlsbD0idXJsKCN1cHBlcikiIHN0cm9rZT0iIzI4NDVhMCIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgICAgIDxwYXRoIGQ9Ik0yNDQgMjkxIFEyNjAgMjQ0IDMxOCAyMDMgTDM1MSAxOTAgUTM5MCAxODMgNDE4IDIwMSBRMzg3IDI1NCAzNzkgMzI1IEwyNDUgMzcwWiIgZmlsbD0iIzgxOTlkYyIgb3BhY2l0eT0iLjk2Ii8+CiAgICAgIDxwYXRoIGQ9Ik0zMzAgMjA1IFEzNzUgMjA3IDQyNiAyMjEgUTQ2NSAyMzcgNDkwIDI2NyBMNTIxIDMxMyBMMzg4IDM0OSBRMzU5IDMyMiAzMjkgMjg2WiIgZmlsbD0iI2U4ZWZmZiIgb3BhY2l0eT0iLjg4Ii8+CiAgICAgIDxwYXRoIGQ9Ik00NDggMjAwIFE0ODIgMjA5IDUxNCAyNDQgTDYyMiAzMTYgTDU4NyAzNjEgTDQ3MCAyOTMgUTQ0NSAyNTggNDQ4IDIwMFoiIGZpbGw9IiNjOGQ3ZmIiIHN0cm9rZT0iIzI4NDVhMCIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICAgIDxwYXRoIGQ9Ik01MzUgMjY5IFE1NjkgMjc4IDYyMSAzMTkgUTY2NSAzMzYgNzQyIDMzOSBMODIwIDM1NSBRODI3IDM2MyA4MjcgMzcyIFE3NzEgMzg1IDcyNCAzODIgUTY0NSAzNzUgNTg3IDM1OVoiIGZpbGw9IiNlOGVmZmYiIG9wYWNpdHk9Ii43Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xMTggMzQ1IFExNzAgMzMyIDIzMSAzMjggUTI1NyAzMTcgMjc4IDI5OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZThlZmZmIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgICAgPHBhdGggZD0iTTk1IDM4MyBRMTU2IDM5MiAyMzMgMzkwIEwzNzUgMzkwIFE0NzQgMzg3IDU3NyAzODMgUTc0MCAzNzkgODU4IDM5MCBMODQ4IDQyNSBRODE1IDQ1NyA3NDggNDYyIEwyMTUgNDYzIFExNDMgNDU5IDEwMiA0MzBaIiBmaWxsPSJ1cmwoI3NpZGUpIiBzdHJva2U9IiNjN2M2YzIiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgICA8cGF0aCBkPSJNMTA1IDQyMSBRMjg3IDQzNiA0NzcgNDMyIFE2NjIgNDMwIDg0NyA0MjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E5YTdhMyIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuOCIvPgogICAgICA8cGF0aCBkPSJNMTY1IDQzOSBMODA2IDQzNyIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIG9wYWNpdHk9Ii44Ii8+CiAgICAgIDxwYXRoIGQ9Ik00MzYgMjkwIFE0OTIgMzAwIDU0OCAzMjYgUTU4NCAzMzkgNjIzIDM0MiBMNTk1IDM2MiBRNTM3IDM1NiA0NzEgMzI3IFE0NDQgMzE2IDQxNiAzMDhaIiBmaWxsPSJ1cmwoI3BhdGNoKSIgc3Ryb2tlPSIjMjg0NWEwIiBzdHJva2Utd2lkdGg9IjQiLz4KICAgICAgPHBhdGggZD0iTTM3OCAyMTMgUTQxMiAyMjQgNDM3IDI0NCBRNDYwIDI2NSA0NzkgMjg2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjkzIi8+CiAgICAgIDxwYXRoIGQ9Ik0zNTggMjE4IEw0NDQgMjUwIE0zNDMgMjM5IEw0NjEgMjY5IE0zMjcgMjYwIEw0NjcgMjg5IE0zMDkgMjgwIEw0NDQgMzA5IiBzdHJva2U9IiNlN2U1ZGYiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNMzU4IDIxOCBMNDQ0IDI1MCBNMzQzIDIzOSBMNDYxIDI2OSBNMzI3IDI2MCBMNDY3IDI4OSBNMzA5IDI4MCBMNDQ0IDMwOSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNMTUwIDM0NiBRMjE3IDM1NiAyNTEgMzQ4IE02ODMgMzU2IFE3MzMgMzU0IDc5MCAzNjciIHN0cm9rZT0iIzI4NDVhMCIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBvcGFjaXR5PSIuMyIvPgogICAgICA8cGF0aCBkPSJNMTEyIDM0NyBRMTIzIDM2MyAxMjIgMzg5IE0xMzkgMzM5IFExNDggMzU2IDE0NCAzODkgTTE2NiAzMzEgUTE3MiAzNDcgMTY4IDM4OCIgc3Ryb2tlPSIjMjg0NWEwIiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9Ii4xOSIvPgogICAgICA8cGF0aCBkPSJNMTAxIDM0OCBRMTI1IDMzMyAxNTQgMzI2IEwyNDkgMjkwIEwzMTMgMjE2IFEzNDEgMTc2IDM4NCAxNzkgTDQ1MCAxODkgUTQ4NyAxOTMgNTI2IDIzNSBMNjI4IDMwNiBRNjg1IDMzMiA3MzcgMzMyIFE3OTMgMzI4IDgyNSAzNDcgUTg1MyAzNjIgODU2IDM4OSIgZmlsbD0idXJsKCNncmFpbikiIG9wYWNpdHk9Ii4zNCIvPgogICAgPC9nPgogICAgPC9zdmc+" alt="Tênis azul ilustrativo" loading="lazy"/><span class="category-bottom"><span><strong>Tênis</strong><small>Do casual ao esportivo</small></span><span class="category-arrow">↗</span></span></button>
+            <button class="category-card cat-two" type="button" data-category="Feminino" aria-label="Ver produtos da categoria feminino"><span class="category-counter">02 / FEMININO</span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IklsdXN0cmHDp8OjbyBkZSBzYW5kw6FsaWEiPgogICAgPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2YxYTQ4YiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzlkNDgzYiIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0icyI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTYiLz48L2ZpbHRlcj48L2RlZnM+CiAgICA8ZWxsaXBzZSBjeD0iNDg3IiBjeT0iNDUzIiByeD0iMzMxIiByeT0iMzAiIGZpbGw9IiMzNjMwMzkiIG9wYWNpdHk9Ii4xNSIgZmlsdGVyPSJ1cmwoI3MpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCAtMTMpIHJvdGF0ZSgtMTEgNDgwIDMxMCkiPgogICAgPHBhdGggZD0iTTEyMCAzODAgUTE2MyAzNDIgMjU4IDM0NiBRMzUzIDM1NiA0ODAgMzQ2IFE2MjIgMzI4IDc1MSAzNDYgUTgyNCAzNTcgODQ2IDM4MyBRODY0IDQwOSA4MzEgNDI0IFE3NDIgNDU1IDUxMCA0NTIgTDI2MyA0NTEgUTE0OCA0NTAgMTExIDQyNCBROTYgNDAwIDEyMCAzODBaIiBmaWxsPSIjZjdkZGNiIiBzdHJva2U9IiM5ZDQ4M2IiIHN0cm9rZS13aWR0aD0iNyIvPgogICAgPHBhdGggZD0iTTExMSA0MDYgUTE3OSA0MjkgMjg5IDQyOSBMNTkzIDQyOCBRNzU5IDQyOSA4NDIgNDAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ4M2IiIHN0cm9rZS13aWR0aD0iNSIgb3BhY2l0eT0iLjMiLz4KICAgIDxwYXRoIGQ9Ik0yNTggMzUwIFEyODggMjUyIDM0NiAyMzkgUTQwMyAyMjkgNDM5IDI5NSBMNDgyIDM0NyBMNDA4IDM1NSBRMzg3IDMwNiAzNTEgMzA2IFEzMjQgMzA3IDMxOSAzNThaIiBmaWxsPSJ1cmwoI2IpIiBzdHJva2U9IiM5ZDQ4M2IiIHN0cm9rZS13aWR0aD0iNyIvPgogICAgPHBhdGggZD0iTTQ5MCAzNDkgUTUxMiAyMzcgNTg1IDIzNCBRNjYzIDIyNyA3MTAgMzQ2IEw2NDIgMzU0IFE2MTUgMjk2IDU3OSAzMDQgUTU1MiAzMDYgNTU4IDM1MloiIGZpbGw9InVybCgjYikiIHN0cm9rZT0iIzlkNDgzYiIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgICA8cGF0aCBkPSJNMzE5IDI5NiBRMzY1IDI2MSAzOTQgMjkyIE01NTQgMjkzIFE2MTAgMjU0IDY1OSAzMDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y4Y2Y5MSIgc3Ryb2tlLXdpZHRoPSIxMCIgb3BhY2l0eT0iLjU1Ii8+CiAgICA8cGF0aCBkPSJNMjQ3IDM0OCBRMjQ2IDMyMSAyNjcgMzEwIEwzMTkgMzE1IEwzMTIgMzU5IiBmaWxsPSIjZjFhNDhiIiBzdHJva2U9IiM5ZDQ4M2IiIHN0cm9rZS13aWR0aD0iNSIvPgogICAgPHBhdGggZD0iTTY5OSAzNTEgUTcyOCAzMjIgNzc1IDMzMCBRODIzIDMzOSA4NDQgMzgwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmMWE0OGIiIHN0cm9rZS13aWR0aD0iMzYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTY5OSAzNTEgUTcyOCAzMjIgNzc1IDMzMCBRODIzIDMzOSA4NDQgMzgwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ4M2IiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNyIvPgogICAgPC9nPjwvc3ZnPg==" alt="Sandália feminina ilustrativa" loading="lazy"/><span class="category-bottom"><span><strong>Feminino</strong><small>Estilo em cada detalhe</small></span><span class="category-arrow">↗</span></span></button>
+            <button class="category-card cat-three" type="button" data-category="Masculino" aria-label="Ver produtos da categoria masculino"><span class="category-counter">03 / MASCULINO</span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IklsdXN0cmHDp8OjbyBkZSBtb2Nhc3NpbSI+CiAgICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InVwcGVyIiB4MT0iMCIgeTE9IjAiIHgyPSIuNSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNhZDc4NGMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2NTQyMjUiLz48L2xpbmVhckdyYWRpZW50PjxmaWx0ZXIgaWQ9InMiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjE1Ii8+PC9maWx0ZXI+PC9kZWZzPgogICAgPGVsbGlwc2UgY3g9IjQ5MCIgY3k9IjQ0OCIgcng9IjM1MCIgcnk9IjI4IiBmaWxsPSIjMjUyNTI5IiBvcGFjaXR5PSIuMTQiIGZpbHRlcj0idXJsKCNzKSIvPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIgLTEwKSByb3RhdGUoLTggNDgwIDMzMCkiPgogICAgICA8cGF0aCBkPSJNOTQgMzYzIFExNDMgMzE4IDIxMiAzMTUgTDMyMSAyNzQgUTM4OCAyNDUgNDc3IDI3NSBMNjA5IDMyNiBRNjk5IDMzNCA3NzAgMzM4IFE4MTggMzQyIDg0NCAzNjggUTg2MiAzOTkgODM5IDQyNCBRODEzIDQ0MCA3NDcgNDQzIEwxOTYgNDUwIFExMTAgNDQzIDk1IDQxNVoiIGZpbGw9InVybCgjdXBwZXIpIiBzdHJva2U9IiM2NTQyMjUiIHN0cm9rZS13aWR0aD0iNyIvPgogICAgICA8cGF0aCBkPSJNMjM2IDMyNSBRMjkyIDI5MyAzNTMgMjkwIFE0MDQgMjkwIDQ2MCAzMTMgTDU2NyAzNTAgUTUzMiAzNzUgNDYwIDM3NiBMMjc5IDM2NyBRMjQwIDM1MiAyMzYgMzI1WiIgZmlsbD0iI2NmOTg2NSIgb3BhY2l0eT0iLjczIiBzdHJva2U9IiM2NTQyMjUiIHN0cm9rZS13aWR0aD0iNSIvPgogICAgICA8cGF0aCBkPSJNMjY1IDMzNCBRMzY0IDM1NSA0OTkgMzUyIiBmaWxsPSJub25lIiBzdHJva2U9IiNhZDc4NGMiIHN0cm9rZS13aWR0aD0iMTQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNMjkwIDMyMCBRMzU5IDMxNCA0NDAgMzM2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NTQyMjUiIHN0cm9rZS13aWR0aD0iNyIvPgogICAgICA8cGF0aCBkPSJNMTA3IDQxMSBRMjQxIDQzMCA0NjkgNDIxIFE2ODYgNDE3IDg0MyA0MDEgTDgzOSA0MjkgUTc4OCA0NTIgNjUwIDQ1NCBMMTk4IDQ1NSBRMTI3IDQ1MyAxMDcgNDMyWiIgZmlsbD0iI2Y0ZDliMSIgc3Ryb2tlPSIjNjU0MjI1IiBzdHJva2Utd2lkdGg9IjUiLz4KICAgICAgPHBhdGggZD0iTTIwNSAzNDYgUTE4NCAzNzEgMTk4IDM5NCBNNzA5IDM1MiBRNzM3IDM2NyA3NTkgMzkxIiBzdHJva2U9IiM2NTQyMjUiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNCIgb3BhY2l0eT0iLjI0Ii8+CiAgICA8L2c+PC9zdmc+" alt="Mocassim masculino ilustrativo" loading="lazy"/><span class="category-bottom"><span><strong>Masculino</strong><small>Essenciais para todo dia</small></span><span class="category-arrow">↗</span></span></button>
+            <button class="category-card cat-four" type="button" data-category="Infantil" aria-label="Ver produtos da categoria infantil"><span class="category-counter">04 / INFANTIL</span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IklsdXN0cmHDp8OjbyBkZSB0w6puaXMgY2FzdWFsIj4KICAgIDxkZWZzPgogICAgICA8bGluZWFyR3JhZGllbnQgaWQ9InVwcGVyIiB4MT0iMCIgeTE9IjAiIHgyPSIuNyIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmNmRjZTQiLz48c3RvcCBvZmZzZXQ9Ii41NyIgc3RvcC1jb2xvcj0iI2QxYThiNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzgxNGU2MyIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2lkZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2Y5ZjFlZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M5YzhjNCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icGF0Y2giIHgxPSIwIiB5MT0iMCIgeDI9Ii44IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2M0ODE5ZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzgxNGU2MyIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxmaWx0ZXIgaWQ9InNoYWRvdyI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTUiLz48L2ZpbHRlcj4KICAgICAgPHBhdHRlcm4gaWQ9ImdyYWluIiB3aWR0aD0iMTMiIGhlaWdodD0iMTMiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIuOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE0Ii8+PC9wYXR0ZXJuPgogICAgPC9kZWZzPgogICAgPGVsbGlwc2UgY3g9IjQ5MyIgY3k9IjQ3MyIgcng9IjM1NyIgcnk9IjMxIiBmaWxsPSIjNDAzZjQ2IiBvcGFjaXR5PSIuMTYiIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1LC03KSByb3RhdGUoLTEwIDUwNSAyOTgpIj4KICAgICAgPHBhdGggZD0iTTEwMSAzNDggUTEyNSAzMzMgMTU0IDMyNiBMMjQ5IDI5MCBMMzEzIDIxNiBRMzQxIDE3NiAzODQgMTc5IEw0NTAgMTg5IFE0ODcgMTkzIDUyNiAyMzUgTDYyOCAzMDYgUTY4NSAzMzIgNzM3IDMzMiBRNzkzIDMyOCA4MjUgMzQ3IFE4NTMgMzYyIDg1NiAzODkgTDg1MCA0MTYgUTg0MCA0NDMgNzg3IDQ0NyBMMjA1IDQ1NCBRMTIyIDQ1MSA5MiA0MjEgUTc1IDM5OCAxMDEgMzQ4WiIgZmlsbD0idXJsKCN1cHBlcikiIHN0cm9rZT0iIzgxNGU2MyIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgICAgIDxwYXRoIGQ9Ik0yNDQgMjkxIFEyNjAgMjQ0IDMxOCAyMDMgTDM1MSAxOTAgUTM5MCAxODMgNDE4IDIwMSBRMzg3IDI1NCAzNzkgMzI1IEwyNDUgMzcwWiIgZmlsbD0iI2M0ODE5ZCIgb3BhY2l0eT0iLjk2Ii8+CiAgICAgIDxwYXRoIGQ9Ik0zMzAgMjA1IFEzNzUgMjA3IDQyNiAyMjEgUTQ2NSAyMzcgNDkwIDI2NyBMNTIxIDMxMyBMMzg4IDM0OSBRMzU5IDMyMiAzMjkgMjg2WiIgZmlsbD0iI2Y2ZGNlNCIgb3BhY2l0eT0iLjg4Ii8+CiAgICAgIDxwYXRoIGQ9Ik00NDggMjAwIFE0ODIgMjA5IDUxNCAyNDQgTDYyMiAzMTYgTDU4NyAzNjEgTDQ3MCAyOTMgUTQ0NSAyNTggNDQ4IDIwMFoiIGZpbGw9IiNkMWE4YjYiIHN0cm9rZT0iIzgxNGU2MyIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICAgIDxwYXRoIGQ9Ik01MzUgMjY5IFE1NjkgMjc4IDYyMSAzMTkgUTY2NSAzMzYgNzQyIDMzOSBMODIwIDM1NSBRODI3IDM2MyA4MjcgMzcyIFE3NzEgMzg1IDcyNCAzODIgUTY0NSAzNzUgNTg3IDM1OVoiIGZpbGw9IiNmNmRjZTQiIG9wYWNpdHk9Ii43Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xMTggMzQ1IFExNzAgMzMyIDIzMSAzMjggUTI1NyAzMTcgMjc4IDI5OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjZkY2U0IiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgICAgPHBhdGggZD0iTTk1IDM4MyBRMTU2IDM5MiAyMzMgMzkwIEwzNzUgMzkwIFE0NzQgMzg3IDU3NyAzODMgUTc0MCAzNzkgODU4IDM5MCBMODQ4IDQyNSBRODE1IDQ1NyA3NDggNDYyIEwyMTUgNDYzIFExNDMgNDU5IDEwMiA0MzBaIiBmaWxsPSJ1cmwoI3NpZGUpIiBzdHJva2U9IiNjN2M2YzIiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgICA8cGF0aCBkPSJNMTA1IDQyMSBRMjg3IDQzNiA0NzcgNDMyIFE2NjIgNDMwIDg0NyA0MjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E5YTdhMyIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuOCIvPgogICAgICA8cGF0aCBkPSJNMTY1IDQzOSBMODA2IDQzNyIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIG9wYWNpdHk9Ii44Ii8+CiAgICAgIDxwYXRoIGQ9Ik00MzYgMjkwIFE0OTIgMzAwIDU0OCAzMjYgUTU4NCAzMzkgNjIzIDM0MiBMNTk1IDM2MiBRNTM3IDM1NiA0NzEgMzI3IFE0NDQgMzE2IDQxNiAzMDhaIiBmaWxsPSJ1cmwoI3BhdGNoKSIgc3Ryb2tlPSIjODE0ZTYzIiBzdHJva2Utd2lkdGg9IjQiLz4KICAgICAgPHBhdGggZD0iTTM3OCAyMTMgUTQxMiAyMjQgNDM3IDI0NCBRNDYwIDI2NSA0NzkgMjg2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjkzIi8+CiAgICAgIDxwYXRoIGQ9Ik0zNTggMjE4IEw0NDQgMjUwIE0zNDMgMjM5IEw0NjEgMjY5IE0zMjcgMjYwIEw0NjcgMjg5IE0zMDkgMjgwIEw0NDQgMzA5IiBzdHJva2U9IiNlN2U1ZGYiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNMzU4IDIxOCBMNDQ0IDI1MCBNMzQzIDIzOSBMNDYxIDI2OSBNMzI3IDI2MCBMNDY3IDI4OSBNMzA5IDI4MCBMNDQ0IDMwOSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNMTUwIDM0NiBRMjE3IDM1NiAyNTEgMzQ4IE02ODMgMzU2IFE3MzMgMzU0IDc5MCAzNjciIHN0cm9rZT0iIzgxNGU2MyIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBvcGFjaXR5PSIuMyIvPgogICAgICA8cGF0aCBkPSJNMTEyIDM0NyBRMTIzIDM2MyAxMjIgMzg5IE0xMzkgMzM5IFExNDggMzU2IDE0NCAzODkgTTE2NiAzMzEgUTE3MiAzNDcgMTY4IDM4OCIgc3Ryb2tlPSIjODE0ZTYzIiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9Ii4xOSIvPgogICAgICA8cGF0aCBkPSJNMTAxIDM0OCBRMTI1IDMzMyAxNTQgMzI2IEwyNDkgMjkwIEwzMTMgMjE2IFEzNDEgMTc2IDM4NCAxNzkgTDQ1MCAxODkgUTQ4NyAxOTMgNTI2IDIzNSBMNjI4IDMwNiBRNjg1IDMzMiA3MzcgMzMyIFE3OTMgMzI4IDgyNSAzNDcgUTg1MyAzNjIgODU2IDM4OSIgZmlsbD0idXJsKCNncmFpbikiIG9wYWNpdHk9Ii4zNCIvPgogICAgPC9nPgogICAgPC9zdmc+" alt="Tênis infantil ilustrativo" loading="lazy"/><span class="category-bottom"><span><strong>Infantil</strong><small>Pequenos grandes estilos</small></span><span class="category-arrow">↗</span></span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="story-section" aria-labelledby="story-title">
+        <div class="container story-layout">
+          <div class="story-visual"><span class="story-bg-word" aria-hidden="true">MIX</span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IklsdXN0cmHDp8OjbyBkZSB0w6puaXMgY2FzdWFsIj4KICAgIDxkZWZzPgogICAgICA8bGluZWFyR3JhZGllbnQgaWQ9InVwcGVyIiB4MT0iMCIgeTE9IjAiIHgyPSIuNyIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlNGYwZGMiLz48c3RvcCBvZmZzZXQ9Ii41NyIgc3RvcC1jb2xvcj0iI2E1YjlhMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRjNmE1MiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2lkZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2Y1ZjZlZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M5YzhjNCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icGF0Y2giIHgxPSIwIiB5MT0iMCIgeDI9Ii44IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzg3YTg4NyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRjNmE1MiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxmaWx0ZXIgaWQ9InNoYWRvdyI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTUiLz48L2ZpbHRlcj4KICAgICAgPHBhdHRlcm4gaWQ9ImdyYWluIiB3aWR0aD0iMTMiIGhlaWdodD0iMTMiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIuOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE0Ii8+PC9wYXR0ZXJuPgogICAgPC9kZWZzPgogICAgPGVsbGlwc2UgY3g9IjQ5MyIgY3k9IjQ3MyIgcng9IjM1NyIgcnk9IjMxIiBmaWxsPSIjNDAzZjQ2IiBvcGFjaXR5PSIuMTYiIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1LC03KSByb3RhdGUoLTEwIDUwNSAyOTgpIj4KICAgICAgPHBhdGggZD0iTTEwMSAzNDggUTEyNSAzMzMgMTU0IDMyNiBMMjQ5IDI5MCBMMzEzIDIxNiBRMzQxIDE3NiAzODQgMTc5IEw0NTAgMTg5IFE0ODcgMTkzIDUyNiAyMzUgTDYyOCAzMDYgUTY4NSAzMzIgNzM3IDMzMiBRNzkzIDMyOCA4MjUgMzQ3IFE4NTMgMzYyIDg1NiAzODkgTDg1MCA0MTYgUTg0MCA0NDMgNzg3IDQ0NyBMMjA1IDQ1NCBRMTIyIDQ1MSA5MiA0MjEgUTc1IDM5OCAxMDEgMzQ4WiIgZmlsbD0idXJsKCN1cHBlcikiIHN0cm9rZT0iIzRjNmE1MiIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgICAgIDxwYXRoIGQ9Ik0yNDQgMjkxIFEyNjAgMjQ0IDMxOCAyMDMgTDM1MSAxOTAgUTM5MCAxODMgNDE4IDIwMSBRMzg3IDI1NCAzNzkgMzI1IEwyNDUgMzcwWiIgZmlsbD0iIzg3YTg4NyIgb3BhY2l0eT0iLjk2Ii8+CiAgICAgIDxwYXRoIGQ9Ik0zMzAgMjA1IFEzNzUgMjA3IDQyNiAyMjEgUTQ2NSAyMzcgNDkwIDI2NyBMNTIxIDMxMyBMMzg4IDM0OSBRMzU5IDMyMiAzMjkgMjg2WiIgZmlsbD0iI2U0ZjBkYyIgb3BhY2l0eT0iLjg4Ii8+CiAgICAgIDxwYXRoIGQ9Ik00NDggMjAwIFE0ODIgMjA5IDUxNCAyNDQgTDYyMiAzMTYgTDU4NyAzNjEgTDQ3MCAyOTMgUTQ0NSAyNTggNDQ4IDIwMFoiIGZpbGw9IiNhNWI5YTAiIHN0cm9rZT0iIzRjNmE1MiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICAgIDxwYXRoIGQ9Ik01MzUgMjY5IFE1NjkgMjc4IDYyMSAzMTkgUTY2NSAzMzYgNzQyIDMzOSBMODIwIDM1NSBRODI3IDM2MyA4MjcgMzcyIFE3NzEgMzg1IDcyNCAzODIgUTY0NSAzNzUgNTg3IDM1OVoiIGZpbGw9IiNlNGYwZGMiIG9wYWNpdHk9Ii43Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xMTggMzQ1IFExNzAgMzMyIDIzMSAzMjggUTI1NyAzMTcgMjc4IDI5OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTRmMGRjIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgICAgPHBhdGggZD0iTTk1IDM4MyBRMTU2IDM5MiAyMzMgMzkwIEwzNzUgMzkwIFE0NzQgMzg3IDU3NyAzODMgUTc0MCAzNzkgODU4IDM5MCBMODQ4IDQyNSBRODE1IDQ1NyA3NDggNDYyIEwyMTUgNDYzIFExNDMgNDU5IDEwMiA0MzBaIiBmaWxsPSJ1cmwoI3NpZGUpIiBzdHJva2U9IiNjN2M2YzIiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgICA8cGF0aCBkPSJNMTA1IDQyMSBRMjg3IDQzNiA0NzcgNDMyIFE2NjIgNDMwIDg0NyA0MjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E5YTdhMyIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuOCIvPgogICAgICA8cGF0aCBkPSJNMTY1IDQzOSBMODA2IDQzNyIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIG9wYWNpdHk9Ii44Ii8+CiAgICAgIDxwYXRoIGQ9Ik00MzYgMjkwIFE0OTIgMzAwIDU0OCAzMjYgUTU4NCAzMzkgNjIzIDM0MiBMNTk1IDM2MiBRNTM3IDM1NiA0NzEgMzI3IFE0NDQgMzE2IDQxNiAzMDhaIiBmaWxsPSJ1cmwoI3BhdGNoKSIgc3Ryb2tlPSIjNGM2YTUyIiBzdHJva2Utd2lkdGg9IjQiLz4KICAgICAgPHBhdGggZD0iTTM3OCAyMTMgUTQxMiAyMjQgNDM3IDI0NCBRNDYwIDI2NSA0NzkgMjg2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjkzIi8+CiAgICAgIDxwYXRoIGQ9Ik0zNTggMjE4IEw0NDQgMjUwIE0zNDMgMjM5IEw0NjEgMjY5IE0zMjcgMjYwIEw0NjcgMjg5IE0zMDkgMjgwIEw0NDQgMzA5IiBzdHJva2U9IiNlN2U1ZGYiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNMzU4IDIxOCBMNDQ0IDI1MCBNMzQzIDIzOSBMNDYxIDI2OSBNMzI3IDI2MCBMNDY3IDI4OSBNMzA5IDI4MCBMNDQ0IDMwOSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNMTUwIDM0NiBRMjE3IDM1NiAyNTEgMzQ4IE02ODMgMzU2IFE3MzMgMzU0IDc5MCAzNjciIHN0cm9rZT0iIzRjNmE1MiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBvcGFjaXR5PSIuMyIvPgogICAgICA8cGF0aCBkPSJNMTEyIDM0NyBRMTIzIDM2MyAxMjIgMzg5IE0xMzkgMzM5IFExNDggMzU2IDE0NCAzODkgTTE2NiAzMzEgUTE3MiAzNDcgMTY4IDM4OCIgc3Ryb2tlPSIjNGM2YTUyIiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9Ii4xOSIvPgogICAgICA8cGF0aCBkPSJNMTAxIDM0OCBRMTI1IDMzMyAxNTQgMzI2IEwyNDkgMjkwIEwzMTMgMjE2IFEzNDEgMTc2IDM4NCAxNzkgTDQ1MCAxODkgUTQ4NyAxOTMgNTI2IDIzNSBMNjI4IDMwNiBRNjg1IDMzMiA3MzcgMzMyIFE3OTMgMzI4IDgyNSAzNDcgUTg1MyAzNjIgODU2IDM4OSIgZmlsbD0idXJsKCNncmFpbikiIG9wYWNpdHk9Ii4zNCIvPgogICAgPC9nPgogICAgPC9zdmc+" alt="Ilustração de tênis verde representando a variedade do catálogo" loading="lazy"/><span class="story-orbit">SEU MIX. SUAS REGRAS. ✦</span></div>
+          <div class="story-copy"><span class="overline">SEU NEGÓCIO, DO SEU JEITO</span><h2 id="story-title">Não precisa ser tudo igual para dar <em>certo.</em></h2><p>Esqueça a obrigação de levar uma grade inteira do mesmo modelo. Aqui, a proposta é simples: mais liberdade para escolher o que faz sentido para os seus clientes.</p><div class="story-points"><div><span class="story-check">✓</span>Escolha diferentes estilos</div><div><span class="story-check">✓</span>Crie um catálogo com a sua cara</div><div><span class="story-check">✓</span>Descubra novidades para revender</div></div><a href="#colecao" class="text-link story-link">Conhecer o catálogo <span>↗</span></a></div>
+        </div>
+      </section>
+
+      <section class="section products-section" id="colecao" aria-labelledby="products-title">
+        <div class="container">
+          <div class="section-heading products-heading"><div><span class="overline">ESCOLHAS PARA SUA VITRINE</span><h2 id="products-title">Produtos que <em>inspiram.</em></h2><p><span id="products-intro">Uma amostra visual de como o catálogo pode ganhar protagonismo.</span></p></div><a class="text-link desktop-text-link" href="#colecao">Explorar coleção <span>↗</span></a></div>
+          <div class="product-controls"><div class="filters" id="product-filters" role="group" aria-label="Filtrar os produtos da vitrine"><button class="filter active" type="button" data-filter="Todos" aria-pressed="true">Todos</button><button class="filter" type="button" data-filter="Tênis" aria-pressed="false">Tênis</button><button class="filter" type="button" data-filter="Feminino" aria-pressed="false">Feminino</button><button class="filter" type="button" data-filter="Masculino" aria-pressed="false">Masculino</button><button class="filter" type="button" data-filter="Infantil" aria-pressed="false">Infantil</button></div><span id="results-count" class="results-count" aria-live="polite">8 itens ilustrativos</span></div>
+          <div class="price-filters" id="price-filters" role="group" aria-label="Filtrar por faixa de preço ilustrativa"><span class="price-label">Preço:</span><button class="price-chip active" type="button" data-price="all" aria-pressed="true">Todos</button><button class="price-chip" type="button" data-price="upto60" aria-pressed="false">Até R$ 60</button><button class="price-chip" type="button" data-price="upto90" aria-pressed="false">Até R$ 90</button><button class="price-chip" type="button" data-price="above90" aria-pressed="false">Acima de R$ 90</button><span class="price-note">Valores ilustrativos</span></div>
+          <div class="popular-searches" id="popular-searches" aria-label="Buscas populares da vitrine"><span class="popular-label">Buscas populares:</span><button type="button" data-search="tênis">tênis</button><button type="button" data-search="sandália">sandália</button><button type="button" data-search="infantil">infantil</button><button type="button" data-search="mocassim">mocassim</button><button type="button" data-search="masculino">masculino</button></div>
+          <div class="catalog-state"><span class="catalog-dot" id="catalog-dot"></span><span id="catalog-status" role="status" aria-live="polite">Vitrine demonstrativa • sem conexão externa</span><button type="button" id="catalog-update" class="catalog-update" hidden>Consultar catálogo ↻</button></div>
+          <div class="product-grid" id="product-grid" aria-live="polite"></div>
+          <div class="empty-products" id="empty-products" hidden><h3 id="empty-title">Nenhum resultado por aqui.</h3><p id="empty-text">Experimente outro termo ou volte a ver todos os produtos.</p><div class="empty-actions"><button type="button" class="btn btn-primary" id="clear-filters">Ver todos ↗</button></div></div>
+          <p class="disclaimer" id="catalog-disclaimer"><span aria-hidden="true">ⓘ</span> Produtos, nomes e preços desta vitrine são <strong>ilustrativos</strong>. Este é um projeto escolar; não há vendas reais.</p>
+          <div class="centered-link"><a href="#colecao" class="btn btn-outline">Ver coleção <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </section>
+
+      <section class="how-section" id="como-funciona" aria-labelledby="how-title">
+        <div class="container how-layout"><div class="how-intro"><span class="overline">MAIS DO QUE ESCOLHER CALÇADOS</span><h2 id="how-title">A parceria que faz o seu negócio <em>andar.</em></h2><p>O valor da Passo Leve vai além da variedade. Conheça os diferenciais da nossa proposta de loja fictícia.</p><a href="#como-funciona" class="btn btn-light">Começar a revender <span>↗</span></a></div><div class="how-cards"><article><span class="how-index">01 /</span><div class="how-icon">✦</div><h3>Liberdade para escolher</h3><p>Monte seu estoque com variedade de modelos em vez de depender de grades iguais.</p></article><article><span class="how-index">02 /</span><div class="how-icon">↺</div><h3>Mais tranquilidade para testar</h3><p>Explore diferentes estilos e simule suas escolhas antes de montar uma vitrine.</p></article><article><span class="how-index">03 /</span><div class="how-icon">▦</div><h3>Um espaço para vender online</h3><p>Crie sua própria loja digital com produtos disponíveis no catálogo da Passo Leve.</p></article></div></div>
+        <div class="container terms-note">* Projeto escolar demonstrativo, sem operações comerciais reais.</div>
+      </section>
+
+      <section class="last-cta"><div class="container last-cta-inner"><div><span class="overline">PRONTA PARA DAR O PRÓXIMO PASSO?</span><h2>Seu próximo sucesso<br />pode estar a um <em>clique.</em></h2><p>Explore a seleção da Passo Leve e descubra possibilidades para a sua vitrine.</p></div><a href="#como-funciona" class="btn btn-primary cta-button">Quero começar <span aria-hidden="true">↗</span></a><span class="cta-decoration" aria-hidden="true">✳</span></div></section>
+    </main>
+
+    <footer class="footer"><div class="container footer-main"><div class="footer-brand"><a class="logo logo-footer" href="#inicio" aria-label="Passo Leve — início"><span class="logo-symbol" aria-hidden="true"><span></span><span></span><span></span></span><span class="logo-words">passo<span>leve</span><small>CALÇADOS E ESTILO</small></span></a><p>Mais possibilidades para escolher. Mais liberdade para revender.</p><p class="footer-concept">Loja fictícia desenvolvida para fins escolares.</p></div><div class="footer-col"><strong>Explore</strong><a href="#categorias">Categorias</a><a href="#colecao">Coleção</a><a href="#como-funciona">Vantagens</a></div><div class="footer-col"><strong>Passo Leve</strong><a href="#colecao">Coleção ↗</a><a href="#como-funciona">Sobre a loja ↗</a><a href="#categorias">Ver categorias ↗</a></div><div class="footer-col"><strong>Informações</strong><span>Catálogo ilustrativo</span><span>Sem pagamentos reais</span><span>Sem cadastro de clientes</span></div><div class="footer-col"><strong>Sobre esta página</strong><span>Projeto escolar de e-commerce.</span><span>Vitrine com 8 itens ilustrativos.</span><span>Preços exclusivamente ilustrativos.</span></div></div><div class="container footer-bottom"><span>© 2026 Passo Leve — projeto escolar demonstrativo.</span><span>Projeto demonstrativo • Página inicial</span><a href="#inicio">Voltar ao topo ↑</a></div></footer>
+
+    <div class="overlay" id="drawer-overlay" hidden></div>
+    <aside class="drawer" id="side-drawer" aria-label="Sacola demonstrativa" aria-modal="true" role="dialog" hidden>
+      <div class="drawer-top"><div><span class="overline">PASSO LEVE / CONCEITO</span><h2 id="drawer-title">Sua sacola</h2></div><button type="button" class="close-drawer" id="close-drawer" aria-label="Fechar sacola">×</button></div>
+      <p class="drawer-intro" id="drawer-intro">Carrinho ilustrativo para simular uma compra na Passo Leve.</p>
+      <div id="drawer-items" class="drawer-items"></div>
+      <div class="drawer-bottom"><div class="drawer-total"><span>Total ilustrativo</span><strong id="drawer-total">R$ 0,00</strong></div><a href="#colecao" class="btn btn-primary drawer-visit">Continuar explorando ↗</a><small>Nenhum pedido ou pagamento será realizado.</small></div>
+    </aside>
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script>window.PASSO_LEVE_ASSETS = {"tenis-verde.svg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IklsdXN0cmHDp8OjbyBkZSB0w6puaXMgY2FzdWFsIj4KICAgIDxkZWZzPgogICAgICA8bGluZWFyR3JhZGllbnQgaWQ9InVwcGVyIiB4MT0iMCIgeTE9IjAiIHgyPSIuNyIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlNGYwZGMiLz48c3RvcCBvZmZzZXQ9Ii41NyIgc3RvcC1jb2xvcj0iI2E1YjlhMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRjNmE1MiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2lkZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2Y1ZjZlZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M5YzhjNCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icGF0Y2giIHgxPSIwIiB5MT0iMCIgeDI9Ii44IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzg3YTg4NyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRjNmE1MiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxmaWx0ZXIgaWQ9InNoYWRvdyI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTUiLz48L2ZpbHRlcj4KICAgICAgPHBhdHRlcm4gaWQ9ImdyYWluIiB3aWR0aD0iMTMiIGhlaWdodD0iMTMiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIuOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE0Ii8+PC9wYXR0ZXJuPgogICAgPC9kZWZzPgogICAgPGVsbGlwc2UgY3g9IjQ5MyIgY3k9IjQ3MyIgcng9IjM1NyIgcnk9IjMxIiBmaWxsPSIjNDAzZjQ2IiBvcGFjaXR5PSIuMTYiIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1LC03KSByb3RhdGUoLTEwIDUwNSAyOTgpIj4KICAgICAgPHBhdGggZD0iTTEwMSAzNDggUTEyNSAzMzMgMTU0IDMyNiBMMjQ5IDI5MCBMMzEzIDIxNiBRMzQxIDE3NiAzODQgMTc5IEw0NTAgMTg5IFE0ODcgMTkzIDUyNiAyMzUgTDYyOCAzMDYgUTY4NSAzMzIgNzM3IDMzMiBRNzkzIDMyOCA4MjUgMzQ3IFE4NTMgMzYyIDg1NiAzODkgTDg1MCA0MTYgUTg0MCA0NDMgNzg3IDQ0NyBMMjA1IDQ1NCBRMTIyIDQ1MSA5MiA0MjEgUTc1IDM5OCAxMDEgMzQ4WiIgZmlsbD0idXJsKCN1cHBlcikiIHN0cm9rZT0iIzRjNmE1MiIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgICAgIDxwYXRoIGQ9Ik0yNDQgMjkxIFEyNjAgMjQ0IDMxOCAyMDMgTDM1MSAxOTAgUTM5MCAxODMgNDE4IDIwMSBRMzg3IDI1NCAzNzkgMzI1IEwyNDUgMzcwWiIgZmlsbD0iIzg3YTg4NyIgb3BhY2l0eT0iLjk2Ii8+CiAgICAgIDxwYXRoIGQ9Ik0zMzAgMjA1IFEzNzUgMjA3IDQyNiAyMjEgUTQ2NSAyMzcgNDkwIDI2NyBMNTIxIDMxMyBMMzg4IDM0OSBRMzU5IDMyMiAzMjkgMjg2WiIgZmlsbD0iI2U0ZjBkYyIgb3BhY2l0eT0iLjg4Ii8+CiAgICAgIDxwYXRoIGQ9Ik00NDggMjAwIFE0ODIgMjA5IDUxNCAyNDQgTDYyMiAzMTYgTDU4NyAzNjEgTDQ3MCAyOTMgUTQ0NSAyNTggNDQ4IDIwMFoiIGZpbGw9IiNhNWI5YTAiIHN0cm9rZT0iIzRjNmE1MiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICAgIDxwYXRoIGQ9Ik01MzUgMjY5IFE1NjkgMjc4IDYyMSAzMTkgUTY2NSAzMzYgNzQyIDMzOSBMODIwIDM1NSBRODI3IDM2MyA4MjcgMzcyIFE3NzEgMzg1IDcyNCAzODIgUTY0NSAzNzUgNTg3IDM1OVoiIGZpbGw9IiNlNGYwZGMiIG9wYWNpdHk9Ii43Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xMTggMzQ1IFExNzAgMzMyIDIzMSAzMjggUTI1NyAzMTcgMjc4IDI5OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTRmMGRjIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgICAgPHBhdGggZD0iTTk1IDM4MyBRMTU2IDM5MiAyMzMgMzkwIEwzNzUgMzkwIFE0NzQgMzg3IDU3NyAzODMgUTc0MCAzNzkgODU4IDM5MCBMODQ4IDQyNSBRODE1IDQ1NyA3NDggNDYyIEwyMTUgNDYzIFExNDMgNDU5IDEwMiA0MzBaIiBmaWxsPSJ1cmwoI3NpZGUpIiBzdHJva2U9IiNjN2M2YzIiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgICA8cGF0aCBkPSJNMTA1IDQyMSBRMjg3IDQzNiA0NzcgNDMyIFE2NjIgNDMwIDg0NyA0MjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E5YTdhMyIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuOCIvPgogICAgICA8cGF0aCBkPSJNMTY1IDQzOSBMODA2IDQzNyIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIG9wYWNpdHk9Ii44Ii8+CiAgICAgIDxwYXRoIGQ9Ik00MzYgMjkwIFE0OTIgMzAwIDU0OCAzMjYgUTU4NCAzMzkgNjIzIDM0MiBMNTk1IDM2MiBRNTM3IDM1NiA0NzEgMzI3IFE0NDQgMzE2IDQxNiAzMDhaIiBmaWxsPSJ1cmwoI3BhdGNoKSIgc3Ryb2tlPSIjNGM2YTUyIiBzdHJva2Utd2lkdGg9IjQiLz4KICAgICAgPHBhdGggZD0iTTM3OCAyMTMgUTQxMiAyMjQgNDM3IDI0NCBRNDYwIDI2NSA0NzkgMjg2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjkzIi8+CiAgICAgIDxwYXRoIGQ9Ik0zNTggMjE4IEw0NDQgMjUwIE0zNDMgMjM5IEw0NjEgMjY5IE0zMjcgMjYwIEw0NjcgMjg5IE0zMDkgMjgwIEw0NDQgMzA5IiBzdHJva2U9IiNlN2U1ZGYiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNMzU4IDIxOCBMNDQ0IDI1MCBNMzQzIDIzOSBMNDYxIDI2OSBNMzI3IDI2MCBMNDY3IDI4OSBNMzA5IDI4MCBMNDQ0IDMwOSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNMTUwIDM0NiBRMjE3IDM1NiAyNTEgMzQ4IE02ODMgMzU2IFE3MzMgMzU0IDc5MCAzNjciIHN0cm9rZT0iIzRjNmE1MiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBvcGFjaXR5PSIuMyIvPgogICAgICA8cGF0aCBkPSJNMTEyIDM0NyBRMTIzIDM2MyAxMjIgMzg5IE0xMzkgMzM5IFExNDggMzU2IDE0NCAzODkgTTE2NiAzMzEgUTE3MiAzNDcgMTY4IDM4OCIgc3Ryb2tlPSIjNGM2YTUyIiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9Ii4xOSIvPgogICAgICA8cGF0aCBkPSJNMTAxIDM0OCBRMTI1IDMzMyAxNTQgMzI2IEwyNDkgMjkwIEwzMTMgMjE2IFEzNDEgMTc2IDM4NCAxNzkgTDQ1MCAxODkgUTQ4NyAxOTMgNTI2IDIzNSBMNjI4IDMwNiBRNjg1IDMzMiA3MzcgMzMyIFE3OTMgMzI4IDgyNSAzNDcgUTg1MyAzNjIgODU2IDM4OSIgZmlsbD0idXJsKCNncmFpbikiIG9wYWNpdHk9Ii4zNCIvPgogICAgPC9nPgogICAgPC9zdmc+", "favicon.svg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxNjNkZTAiLz48dGV4dCB4PSIzMiIgeT0iMzkiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjI1IiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiPlBMPC90ZXh0Pjwvc3ZnPg==", "tenis-azul.svg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IklsdXN0cmHDp8OjbyBkZSB0w6puaXMgY2FzdWFsIj4KICAgIDxkZWZzPgogICAgICA8bGluZWFyR3JhZGllbnQgaWQ9InVwcGVyIiB4MT0iMCIgeTE9IjAiIHgyPSIuNyIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlOGVmZmYiLz48c3RvcCBvZmZzZXQ9Ii41NyIgc3RvcC1jb2xvcj0iI2M4ZDdmYiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI4NDVhMCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2lkZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2VmZjJmMyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M5YzhjNCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icGF0Y2giIHgxPSIwIiB5MT0iMCIgeDI9Ii44IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzgxOTlkYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI4NDVhMCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxmaWx0ZXIgaWQ9InNoYWRvdyI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTUiLz48L2ZpbHRlcj4KICAgICAgPHBhdHRlcm4gaWQ9ImdyYWluIiB3aWR0aD0iMTMiIGhlaWdodD0iMTMiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIuOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE0Ii8+PC9wYXR0ZXJuPgogICAgPC9kZWZzPgogICAgPGVsbGlwc2UgY3g9IjQ5MyIgY3k9IjQ3MyIgcng9IjM1NyIgcnk9IjMxIiBmaWxsPSIjNDAzZjQ2IiBvcGFjaXR5PSIuMTYiIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1LC03KSByb3RhdGUoLTEwIDUwNSAyOTgpIj4KICAgICAgPHBhdGggZD0iTTEwMSAzNDggUTEyNSAzMzMgMTU0IDMyNiBMMjQ5IDI5MCBMMzEzIDIxNiBRMzQxIDE3NiAzODQgMTc5IEw0NTAgMTg5IFE0ODcgMTkzIDUyNiAyMzUgTDYyOCAzMDYgUTY4NSAzMzIgNzM3IDMzMiBRNzkzIDMyOCA4MjUgMzQ3IFE4NTMgMzYyIDg1NiAzODkgTDg1MCA0MTYgUTg0MCA0NDMgNzg3IDQ0NyBMMjA1IDQ1NCBRMTIyIDQ1MSA5MiA0MjEgUTc1IDM5OCAxMDEgMzQ4WiIgZmlsbD0idXJsKCN1cHBlcikiIHN0cm9rZT0iIzI4NDVhMCIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgICAgIDxwYXRoIGQ9Ik0yNDQgMjkxIFEyNjAgMjQ0IDMxOCAyMDMgTDM1MSAxOTAgUTM5MCAxODMgNDE4IDIwMSBRMzg3IDI1NCAzNzkgMzI1IEwyNDUgMzcwWiIgZmlsbD0iIzgxOTlkYyIgb3BhY2l0eT0iLjk2Ii8+CiAgICAgIDxwYXRoIGQ9Ik0zMzAgMjA1IFEzNzUgMjA3IDQyNiAyMjEgUTQ2NSAyMzcgNDkwIDI2NyBMNTIxIDMxMyBMMzg4IDM0OSBRMzU5IDMyMiAzMjkgMjg2WiIgZmlsbD0iI2U4ZWZmZiIgb3BhY2l0eT0iLjg4Ii8+CiAgICAgIDxwYXRoIGQ9Ik00NDggMjAwIFE0ODIgMjA5IDUxNCAyNDQgTDYyMiAzMTYgTDU4NyAzNjEgTDQ3MCAyOTMgUTQ0NSAyNTggNDQ4IDIwMFoiIGZpbGw9IiNjOGQ3ZmIiIHN0cm9rZT0iIzI4NDVhMCIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICAgIDxwYXRoIGQ9Ik01MzUgMjY5IFE1NjkgMjc4IDYyMSAzMTkgUTY2NSAzMzYgNzQyIDMzOSBMODIwIDM1NSBRODI3IDM2MyA4MjcgMzcyIFE3NzEgMzg1IDcyNCAzODIgUTY0NSAzNzUgNTg3IDM1OVoiIGZpbGw9IiNlOGVmZmYiIG9wYWNpdHk9Ii43Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xMTggMzQ1IFExNzAgMzMyIDIzMSAzMjggUTI1NyAzMTcgMjc4IDI5OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZThlZmZmIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgICAgPHBhdGggZD0iTTk1IDM4MyBRMTU2IDM5MiAyMzMgMzkwIEwzNzUgMzkwIFE0NzQgMzg3IDU3NyAzODMgUTc0MCAzNzkgODU4IDM5MCBMODQ4IDQyNSBRODE1IDQ1NyA3NDggNDYyIEwyMTUgNDYzIFExNDMgNDU5IDEwMiA0MzBaIiBmaWxsPSJ1cmwoI3NpZGUpIiBzdHJva2U9IiNjN2M2YzIiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgICA8cGF0aCBkPSJNMTA1IDQyMSBRMjg3IDQzNiA0NzcgNDMyIFE2NjIgNDMwIDg0NyA0MjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E5YTdhMyIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuOCIvPgogICAgICA8cGF0aCBkPSJNMTY1IDQzOSBMODA2IDQzNyIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIG9wYWNpdHk9Ii44Ii8+CiAgICAgIDxwYXRoIGQ9Ik00MzYgMjkwIFE0OTIgMzAwIDU0OCAzMjYgUTU4NCAzMzkgNjIzIDM0MiBMNTk1IDM2MiBRNTM3IDM1NiA0NzEgMzI3IFE0NDQgMzE2IDQxNiAzMDhaIiBmaWxsPSJ1cmwoI3BhdGNoKSIgc3Ryb2tlPSIjMjg0NWEwIiBzdHJva2Utd2lkdGg9IjQiLz4KICAgICAgPHBhdGggZD0iTTM3OCAyMTMgUTQxMiAyMjQgNDM3IDI0NCBRNDYwIDI2NSA0NzkgMjg2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjkzIi8+CiAgICAgIDxwYXRoIGQ9Ik0zNTggMjE4IEw0NDQgMjUwIE0zNDMgMjM5IEw0NjEgMjY5IE0zMjcgMjYwIEw0NjcgMjg5IE0zMDkgMjgwIEw0NDQgMzA5IiBzdHJva2U9IiNlN2U1ZGYiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNMzU4IDIxOCBMNDQ0IDI1MCBNMzQzIDIzOSBMNDYxIDI2OSBNMzI3IDI2MCBMNDY3IDI4OSBNMzA5IDI4MCBMNDQ0IDMwOSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNMTUwIDM0NiBRMjE3IDM1NiAyNTEgMzQ4IE02ODMgMzU2IFE3MzMgMzU0IDc5MCAzNjciIHN0cm9rZT0iIzI4NDVhMCIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBvcGFjaXR5PSIuMyIvPgogICAgICA8cGF0aCBkPSJNMTEyIDM0NyBRMTIzIDM2MyAxMjIgMzg5IE0xMzkgMzM5IFExNDggMzU2IDE0NCAzODkgTTE2NiAzMzEgUTE3MiAzNDcgMTY4IDM4OCIgc3Ryb2tlPSIjMjg0NWEwIiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9Ii4xOSIvPgogICAgICA8cGF0aCBkPSJNMTAxIDM0OCBRMTI1IDMzMyAxNTQgMzI2IEwyNDkgMjkwIEwzMTMgMjE2IFEzNDEgMTc2IDM4NCAxNzkgTDQ1MCAxODkgUTQ4NyAxOTMgNTI2IDIzNSBMNjI4IDMwNiBRNjg1IDMzMiA3MzcgMzMyIFE3OTMgMzI4IDgyNSAzNDcgUTg1MyAzNjIgODU2IDM4OSIgZmlsbD0idXJsKCNncmFpbikiIG9wYWNpdHk9Ii4zNCIvPgogICAgPC9nPgogICAgPC9zdmc+", "sandalia-coral.svg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IklsdXN0cmHDp8OjbyBkZSBzYW5kw6FsaWEiPgogICAgPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2YxYTQ4YiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzlkNDgzYiIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0icyI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTYiLz48L2ZpbHRlcj48L2RlZnM+CiAgICA8ZWxsaXBzZSBjeD0iNDg3IiBjeT0iNDUzIiByeD0iMzMxIiByeT0iMzAiIGZpbGw9IiMzNjMwMzkiIG9wYWNpdHk9Ii4xNSIgZmlsdGVyPSJ1cmwoI3MpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCAtMTMpIHJvdGF0ZSgtMTEgNDgwIDMxMCkiPgogICAgPHBhdGggZD0iTTEyMCAzODAgUTE2MyAzNDIgMjU4IDM0NiBRMzUzIDM1NiA0ODAgMzQ2IFE2MjIgMzI4IDc1MSAzNDYgUTgyNCAzNTcgODQ2IDM4MyBRODY0IDQwOSA4MzEgNDI0IFE3NDIgNDU1IDUxMCA0NTIgTDI2MyA0NTEgUTE0OCA0NTAgMTExIDQyNCBROTYgNDAwIDEyMCAzODBaIiBmaWxsPSIjZjdkZGNiIiBzdHJva2U9IiM5ZDQ4M2IiIHN0cm9rZS13aWR0aD0iNyIvPgogICAgPHBhdGggZD0iTTExMSA0MDYgUTE3OSA0MjkgMjg5IDQyOSBMNTkzIDQyOCBRNzU5IDQyOSA4NDIgNDAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ4M2IiIHN0cm9rZS13aWR0aD0iNSIgb3BhY2l0eT0iLjMiLz4KICAgIDxwYXRoIGQ9Ik0yNTggMzUwIFEyODggMjUyIDM0NiAyMzkgUTQwMyAyMjkgNDM5IDI5NSBMNDgyIDM0NyBMNDA4IDM1NSBRMzg3IDMwNiAzNTEgMzA2IFEzMjQgMzA3IDMxOSAzNThaIiBmaWxsPSJ1cmwoI2IpIiBzdHJva2U9IiM5ZDQ4M2IiIHN0cm9rZS13aWR0aD0iNyIvPgogICAgPHBhdGggZD0iTTQ5MCAzNDkgUTUxMiAyMzcgNTg1IDIzNCBRNjYzIDIyNyA3MTAgMzQ2IEw2NDIgMzU0IFE2MTUgMjk2IDU3OSAzMDQgUTU1MiAzMDYgNTU4IDM1MloiIGZpbGw9InVybCgjYikiIHN0cm9rZT0iIzlkNDgzYiIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgICA8cGF0aCBkPSJNMzE5IDI5NiBRMzY1IDI2MSAzOTQgMjkyIE01NTQgMjkzIFE2MTAgMjU0IDY1OSAzMDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y4Y2Y5MSIgc3Ryb2tlLXdpZHRoPSIxMCIgb3BhY2l0eT0iLjU1Ii8+CiAgICA8cGF0aCBkPSJNMjQ3IDM0OCBRMjQ2IDMyMSAyNjcgMzEwIEwzMTkgMzE1IEwzMTIgMzU5IiBmaWxsPSIjZjFhNDhiIiBzdHJva2U9IiM5ZDQ4M2IiIHN0cm9rZS13aWR0aD0iNSIvPgogICAgPHBhdGggZD0iTTY5OSAzNTEgUTcyOCAzMjIgNzc1IDMzMCBRODIzIDMzOSA4NDQgMzgwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmMWE0OGIiIHN0cm9rZS13aWR0aD0iMzYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTY5OSAzNTEgUTcyOCAzMjIgNzc1IDMzMCBRODIzIDMzOSA4NDQgMzgwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZDQ4M2IiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNyIvPgogICAgPC9nPjwvc3ZnPg==", "tenis-creme.svg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IklsdXN0cmHDp8OjbyBkZSB0w6puaXMgY2FzdWFsIj4KICAgIDxkZWZzPgogICAgICA8bGluZWFyR3JhZGllbnQgaWQ9InVwcGVyIiB4MT0iMCIgeTE9IjAiIHgyPSIuNyIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmY1ZGYiLz48c3RvcCBvZmZzZXQ9Ii41NyIgc3RvcC1jb2xvcj0iI2Q5YzhhYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzg5NzI1NyIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2lkZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2ZhZjdlYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M5YzhjNCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icGF0Y2giIHgxPSIwIiB5MT0iMCIgeDI9Ii44IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2IzOGQ2YiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzg5NzI1NyIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxmaWx0ZXIgaWQ9InNoYWRvdyI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTUiLz48L2ZpbHRlcj4KICAgICAgPHBhdHRlcm4gaWQ9ImdyYWluIiB3aWR0aD0iMTMiIGhlaWdodD0iMTMiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIuOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE0Ii8+PC9wYXR0ZXJuPgogICAgPC9kZWZzPgogICAgPGVsbGlwc2UgY3g9IjQ5MyIgY3k9IjQ3MyIgcng9IjM1NyIgcnk9IjMxIiBmaWxsPSIjNDAzZjQ2IiBvcGFjaXR5PSIuMTYiIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1LC03KSByb3RhdGUoLTEwIDUwNSAyOTgpIj4KICAgICAgPHBhdGggZD0iTTEwMSAzNDggUTEyNSAzMzMgMTU0IDMyNiBMMjQ5IDI5MCBMMzEzIDIxNiBRMzQxIDE3NiAzODQgMTc5IEw0NTAgMTg5IFE0ODcgMTkzIDUyNiAyMzUgTDYyOCAzMDYgUTY4NSAzMzIgNzM3IDMzMiBRNzkzIDMyOCA4MjUgMzQ3IFE4NTMgMzYyIDg1NiAzODkgTDg1MCA0MTYgUTg0MCA0NDMgNzg3IDQ0NyBMMjA1IDQ1NCBRMTIyIDQ1MSA5MiA0MjEgUTc1IDM5OCAxMDEgMzQ4WiIgZmlsbD0idXJsKCN1cHBlcikiIHN0cm9rZT0iIzg5NzI1NyIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgICAgIDxwYXRoIGQ9Ik0yNDQgMjkxIFEyNjAgMjQ0IDMxOCAyMDMgTDM1MSAxOTAgUTM5MCAxODMgNDE4IDIwMSBRMzg3IDI1NCAzNzkgMzI1IEwyNDUgMzcwWiIgZmlsbD0iI2IzOGQ2YiIgb3BhY2l0eT0iLjk2Ii8+CiAgICAgIDxwYXRoIGQ9Ik0zMzAgMjA1IFEzNzUgMjA3IDQyNiAyMjEgUTQ2NSAyMzcgNDkwIDI2NyBMNTIxIDMxMyBMMzg4IDM0OSBRMzU5IDMyMiAzMjkgMjg2WiIgZmlsbD0iI2ZmZjVkZiIgb3BhY2l0eT0iLjg4Ii8+CiAgICAgIDxwYXRoIGQ9Ik00NDggMjAwIFE0ODIgMjA5IDUxNCAyNDQgTDYyMiAzMTYgTDU4NyAzNjEgTDQ3MCAyOTMgUTQ0NSAyNTggNDQ4IDIwMFoiIGZpbGw9IiNkOWM4YWEiIHN0cm9rZT0iIzg5NzI1NyIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICAgIDxwYXRoIGQ9Ik01MzUgMjY5IFE1NjkgMjc4IDYyMSAzMTkgUTY2NSAzMzYgNzQyIDMzOSBMODIwIDM1NSBRODI3IDM2MyA4MjcgMzcyIFE3NzEgMzg1IDcyNCAzODIgUTY0NSAzNzUgNTg3IDM1OVoiIGZpbGw9IiNmZmY1ZGYiIG9wYWNpdHk9Ii43Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xMTggMzQ1IFExNzAgMzMyIDIzMSAzMjggUTI1NyAzMTcgMjc4IDI5OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNWRmIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgICAgPHBhdGggZD0iTTk1IDM4MyBRMTU2IDM5MiAyMzMgMzkwIEwzNzUgMzkwIFE0NzQgMzg3IDU3NyAzODMgUTc0MCAzNzkgODU4IDM5MCBMODQ4IDQyNSBRODE1IDQ1NyA3NDggNDYyIEwyMTUgNDYzIFExNDMgNDU5IDEwMiA0MzBaIiBmaWxsPSJ1cmwoI3NpZGUpIiBzdHJva2U9IiNjN2M2YzIiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgICA8cGF0aCBkPSJNMTA1IDQyMSBRMjg3IDQzNiA0NzcgNDMyIFE2NjIgNDMwIDg0NyA0MjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E5YTdhMyIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuOCIvPgogICAgICA8cGF0aCBkPSJNMTY1IDQzOSBMODA2IDQzNyIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIG9wYWNpdHk9Ii44Ii8+CiAgICAgIDxwYXRoIGQ9Ik00MzYgMjkwIFE0OTIgMzAwIDU0OCAzMjYgUTU4NCAzMzkgNjIzIDM0MiBMNTk1IDM2MiBRNTM3IDM1NiA0NzEgMzI3IFE0NDQgMzE2IDQxNiAzMDhaIiBmaWxsPSJ1cmwoI3BhdGNoKSIgc3Ryb2tlPSIjODk3MjU3IiBzdHJva2Utd2lkdGg9IjQiLz4KICAgICAgPHBhdGggZD0iTTM3OCAyMTMgUTQxMiAyMjQgNDM3IDI0NCBRNDYwIDI2NSA0NzkgMjg2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjkzIi8+CiAgICAgIDxwYXRoIGQ9Ik0zNTggMjE4IEw0NDQgMjUwIE0zNDMgMjM5IEw0NjEgMjY5IE0zMjcgMjYwIEw0NjcgMjg5IE0zMDkgMjgwIEw0NDQgMzA5IiBzdHJva2U9IiNlN2U1ZGYiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNMzU4IDIxOCBMNDQ0IDI1MCBNMzQzIDIzOSBMNDYxIDI2OSBNMzI3IDI2MCBMNDY3IDI4OSBNMzA5IDI4MCBMNDQ0IDMwOSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNMTUwIDM0NiBRMjE3IDM1NiAyNTEgMzQ4IE02ODMgMzU2IFE3MzMgMzU0IDc5MCAzNjciIHN0cm9rZT0iIzg5NzI1NyIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBvcGFjaXR5PSIuMyIvPgogICAgICA8cGF0aCBkPSJNMTEyIDM0NyBRMTIzIDM2MyAxMjIgMzg5IE0xMzkgMzM5IFExNDggMzU2IDE0NCAzODkgTTE2NiAzMzEgUTE3MiAzNDcgMTY4IDM4OCIgc3Ryb2tlPSIjODk3MjU3IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9Ii4xOSIvPgogICAgICA8cGF0aCBkPSJNMTAxIDM0OCBRMTI1IDMzMyAxNTQgMzI2IEwyNDkgMjkwIEwzMTMgMjE2IFEzNDEgMTc2IDM4NCAxNzkgTDQ1MCAxODkgUTQ4NyAxOTMgNTI2IDIzNSBMNjI4IDMwNiBRNjg1IDMzMiA3MzcgMzMyIFE3OTMgMzI4IDgyNSAzNDcgUTg1MyAzNjIgODU2IDM4OSIgZmlsbD0idXJsKCNncmFpbikiIG9wYWNpdHk9Ii4zNCIvPgogICAgPC9nPgogICAgPC9zdmc+", "mocassim-caramelo.svg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IklsdXN0cmHDp8OjbyBkZSBtb2Nhc3NpbSI+CiAgICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InVwcGVyIiB4MT0iMCIgeTE9IjAiIHgyPSIuNSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNhZDc4NGMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2NTQyMjUiLz48L2xpbmVhckdyYWRpZW50PjxmaWx0ZXIgaWQ9InMiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjE1Ii8+PC9maWx0ZXI+PC9kZWZzPgogICAgPGVsbGlwc2UgY3g9IjQ5MCIgY3k9IjQ0OCIgcng9IjM1MCIgcnk9IjI4IiBmaWxsPSIjMjUyNTI5IiBvcGFjaXR5PSIuMTQiIGZpbHRlcj0idXJsKCNzKSIvPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIgLTEwKSByb3RhdGUoLTggNDgwIDMzMCkiPgogICAgICA8cGF0aCBkPSJNOTQgMzYzIFExNDMgMzE4IDIxMiAzMTUgTDMyMSAyNzQgUTM4OCAyNDUgNDc3IDI3NSBMNjA5IDMyNiBRNjk5IDMzNCA3NzAgMzM4IFE4MTggMzQyIDg0NCAzNjggUTg2MiAzOTkgODM5IDQyNCBRODEzIDQ0MCA3NDcgNDQzIEwxOTYgNDUwIFExMTAgNDQzIDk1IDQxNVoiIGZpbGw9InVybCgjdXBwZXIpIiBzdHJva2U9IiM2NTQyMjUiIHN0cm9rZS13aWR0aD0iNyIvPgogICAgICA8cGF0aCBkPSJNMjM2IDMyNSBRMjkyIDI5MyAzNTMgMjkwIFE0MDQgMjkwIDQ2MCAzMTMgTDU2NyAzNTAgUTUzMiAzNzUgNDYwIDM3NiBMMjc5IDM2NyBRMjQwIDM1MiAyMzYgMzI1WiIgZmlsbD0iI2NmOTg2NSIgb3BhY2l0eT0iLjczIiBzdHJva2U9IiM2NTQyMjUiIHN0cm9rZS13aWR0aD0iNSIvPgogICAgICA8cGF0aCBkPSJNMjY1IDMzNCBRMzY0IDM1NSA0OTkgMzUyIiBmaWxsPSJub25lIiBzdHJva2U9IiNhZDc4NGMiIHN0cm9rZS13aWR0aD0iMTQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNMjkwIDMyMCBRMzU5IDMxNCA0NDAgMzM2IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NTQyMjUiIHN0cm9rZS13aWR0aD0iNyIvPgogICAgICA8cGF0aCBkPSJNMTA3IDQxMSBRMjQxIDQzMCA0NjkgNDIxIFE2ODYgNDE3IDg0MyA0MDEgTDgzOSA0MjkgUTc4OCA0NTIgNjUwIDQ1NCBMMTk4IDQ1NSBRMTI3IDQ1MyAxMDcgNDMyWiIgZmlsbD0iI2Y0ZDliMSIgc3Ryb2tlPSIjNjU0MjI1IiBzdHJva2Utd2lkdGg9IjUiLz4KICAgICAgPHBhdGggZD0iTTIwNSAzNDYgUTE4NCAzNzEgMTk4IDM5NCBNNzA5IDM1MiBRNzM3IDM2NyA3NTkgMzkxIiBzdHJva2U9IiM2NTQyMjUiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNCIgb3BhY2l0eT0iLjI0Ii8+CiAgICA8L2c+PC9zdmc+", "tenis-rosa.svg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IklsdXN0cmHDp8OjbyBkZSB0w6puaXMgY2FzdWFsIj4KICAgIDxkZWZzPgogICAgICA8bGluZWFyR3JhZGllbnQgaWQ9InVwcGVyIiB4MT0iMCIgeTE9IjAiIHgyPSIuNyIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmNmRjZTQiLz48c3RvcCBvZmZzZXQ9Ii41NyIgc3RvcC1jb2xvcj0iI2QxYThiNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzgxNGU2MyIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2lkZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2Y5ZjFlZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M5YzhjNCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icGF0Y2giIHgxPSIwIiB5MT0iMCIgeDI9Ii44IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2M0ODE5ZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzgxNGU2MyIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxmaWx0ZXIgaWQ9InNoYWRvdyI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTUiLz48L2ZpbHRlcj4KICAgICAgPHBhdHRlcm4gaWQ9ImdyYWluIiB3aWR0aD0iMTMiIGhlaWdodD0iMTMiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIuOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE0Ii8+PC9wYXR0ZXJuPgogICAgPC9kZWZzPgogICAgPGVsbGlwc2UgY3g9IjQ5MyIgY3k9IjQ3MyIgcng9IjM1NyIgcnk9IjMxIiBmaWxsPSIjNDAzZjQ2IiBvcGFjaXR5PSIuMTYiIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1LC03KSByb3RhdGUoLTEwIDUwNSAyOTgpIj4KICAgICAgPHBhdGggZD0iTTEwMSAzNDggUTEyNSAzMzMgMTU0IDMyNiBMMjQ5IDI5MCBMMzEzIDIxNiBRMzQxIDE3NiAzODQgMTc5IEw0NTAgMTg5IFE0ODcgMTkzIDUyNiAyMzUgTDYyOCAzMDYgUTY4NSAzMzIgNzM3IDMzMiBRNzkzIDMyOCA4MjUgMzQ3IFE4NTMgMzYyIDg1NiAzODkgTDg1MCA0MTYgUTg0MCA0NDMgNzg3IDQ0NyBMMjA1IDQ1NCBRMTIyIDQ1MSA5MiA0MjEgUTc1IDM5OCAxMDEgMzQ4WiIgZmlsbD0idXJsKCN1cHBlcikiIHN0cm9rZT0iIzgxNGU2MyIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgICAgIDxwYXRoIGQ9Ik0yNDQgMjkxIFEyNjAgMjQ0IDMxOCAyMDMgTDM1MSAxOTAgUTM5MCAxODMgNDE4IDIwMSBRMzg3IDI1NCAzNzkgMzI1IEwyNDUgMzcwWiIgZmlsbD0iI2M0ODE5ZCIgb3BhY2l0eT0iLjk2Ii8+CiAgICAgIDxwYXRoIGQ9Ik0zMzAgMjA1IFEzNzUgMjA3IDQyNiAyMjEgUTQ2NSAyMzcgNDkwIDI2NyBMNTIxIDMxMyBMMzg4IDM0OSBRMzU5IDMyMiAzMjkgMjg2WiIgZmlsbD0iI2Y2ZGNlNCIgb3BhY2l0eT0iLjg4Ii8+CiAgICAgIDxwYXRoIGQ9Ik00NDggMjAwIFE0ODIgMjA5IDUxNCAyNDQgTDYyMiAzMTYgTDU4NyAzNjEgTDQ3MCAyOTMgUTQ0NSAyNTggNDQ4IDIwMFoiIGZpbGw9IiNkMWE4YjYiIHN0cm9rZT0iIzgxNGU2MyIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICAgIDxwYXRoIGQ9Ik01MzUgMjY5IFE1NjkgMjc4IDYyMSAzMTkgUTY2NSAzMzYgNzQyIDMzOSBMODIwIDM1NSBRODI3IDM2MyA4MjcgMzcyIFE3NzEgMzg1IDcyNCAzODIgUTY0NSAzNzUgNTg3IDM1OVoiIGZpbGw9IiNmNmRjZTQiIG9wYWNpdHk9Ii43Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xMTggMzQ1IFExNzAgMzMyIDIzMSAzMjggUTI1NyAzMTcgMjc4IDI5OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjZkY2U0IiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgICAgPHBhdGggZD0iTTk1IDM4MyBRMTU2IDM5MiAyMzMgMzkwIEwzNzUgMzkwIFE0NzQgMzg3IDU3NyAzODMgUTc0MCAzNzkgODU4IDM5MCBMODQ4IDQyNSBRODE1IDQ1NyA3NDggNDYyIEwyMTUgNDYzIFExNDMgNDU5IDEwMiA0MzBaIiBmaWxsPSJ1cmwoI3NpZGUpIiBzdHJva2U9IiNjN2M2YzIiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgICA8cGF0aCBkPSJNMTA1IDQyMSBRMjg3IDQzNiA0NzcgNDMyIFE2NjIgNDMwIDg0NyA0MjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E5YTdhMyIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuOCIvPgogICAgICA8cGF0aCBkPSJNMTY1IDQzOSBMODA2IDQzNyIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIG9wYWNpdHk9Ii44Ii8+CiAgICAgIDxwYXRoIGQ9Ik00MzYgMjkwIFE0OTIgMzAwIDU0OCAzMjYgUTU4NCAzMzkgNjIzIDM0MiBMNTk1IDM2MiBRNTM3IDM1NiA0NzEgMzI3IFE0NDQgMzE2IDQxNiAzMDhaIiBmaWxsPSJ1cmwoI3BhdGNoKSIgc3Ryb2tlPSIjODE0ZTYzIiBzdHJva2Utd2lkdGg9IjQiLz4KICAgICAgPHBhdGggZD0iTTM3OCAyMTMgUTQxMiAyMjQgNDM3IDI0NCBRNDYwIDI2NSA0NzkgMjg2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjkzIi8+CiAgICAgIDxwYXRoIGQ9Ik0zNTggMjE4IEw0NDQgMjUwIE0zNDMgMjM5IEw0NjEgMjY5IE0zMjcgMjYwIEw0NjcgMjg5IE0zMDkgMjgwIEw0NDQgMzA5IiBzdHJva2U9IiNlN2U1ZGYiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNMzU4IDIxOCBMNDQ0IDI1MCBNMzQzIDIzOSBMNDYxIDI2OSBNMzI3IDI2MCBMNDY3IDI4OSBNMzA5IDI4MCBMNDQ0IDMwOSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNMTUwIDM0NiBRMjE3IDM1NiAyNTEgMzQ4IE02ODMgMzU2IFE3MzMgMzU0IDc5MCAzNjciIHN0cm9rZT0iIzgxNGU2MyIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBvcGFjaXR5PSIuMyIvPgogICAgICA8cGF0aCBkPSJNMTEyIDM0NyBRMTIzIDM2MyAxMjIgMzg5IE0xMzkgMzM5IFExNDggMzU2IDE0NCAzODkgTTE2NiAzMzEgUTE3MiAzNDcgMTY4IDM4OCIgc3Ryb2tlPSIjODE0ZTYzIiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9Ii4xOSIvPgogICAgICA8cGF0aCBkPSJNMTAxIDM0OCBRMTI1IDMzMyAxNTQgMzI2IEwyNDkgMjkwIEwzMTMgMjE2IFEzNDEgMTc2IDM4NCAxNzkgTDQ1MCAxODkgUTQ4NyAxOTMgNTI2IDIzNSBMNjI4IDMwNiBRNjg1IDMzMiA3MzcgMzMyIFE3OTMgMzI4IDgyNSAzNDcgUTg1MyAzNjIgODU2IDM4OSIgZmlsbD0idXJsKCNncmFpbikiIG9wYWNpdHk9Ii4zNCIvPgogICAgPC9nPgogICAgPC9zdmc+", "sandalia-lilas.svg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IklsdXN0cmHDp8OjbyBkZSBzYW5kw6FsaWEiPgogICAgPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2M4YjZlZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzc0NjBhNCIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0icyI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTYiLz48L2ZpbHRlcj48L2RlZnM+CiAgICA8ZWxsaXBzZSBjeD0iNDg3IiBjeT0iNDUzIiByeD0iMzMxIiByeT0iMzAiIGZpbGw9IiMzNjMwMzkiIG9wYWNpdHk9Ii4xNSIgZmlsdGVyPSJ1cmwoI3MpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCAtMTMpIHJvdGF0ZSgtMTEgNDgwIDMxMCkiPgogICAgPHBhdGggZD0iTTEyMCAzODAgUTE2MyAzNDIgMjU4IDM0NiBRMzUzIDM1NiA0ODAgMzQ2IFE2MjIgMzI4IDc1MSAzNDYgUTgyNCAzNTcgODQ2IDM4MyBRODY0IDQwOSA4MzEgNDI0IFE3NDIgNDU1IDUxMCA0NTIgTDI2MyA0NTEgUTE0OCA0NTAgMTExIDQyNCBROTYgNDAwIDEyMCAzODBaIiBmaWxsPSIjZWNlMmZhIiBzdHJva2U9IiM3NDYwYTQiIHN0cm9rZS13aWR0aD0iNyIvPgogICAgPHBhdGggZD0iTTExMSA0MDYgUTE3OSA0MjkgMjg5IDQyOSBMNTkzIDQyOCBRNzU5IDQyOSA4NDIgNDAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM3NDYwYTQiIHN0cm9rZS13aWR0aD0iNSIgb3BhY2l0eT0iLjMiLz4KICAgIDxwYXRoIGQ9Ik0yNTggMzUwIFEyODggMjUyIDM0NiAyMzkgUTQwMyAyMjkgNDM5IDI5NSBMNDgyIDM0NyBMNDA4IDM1NSBRMzg3IDMwNiAzNTEgMzA2IFEzMjQgMzA3IDMxOSAzNThaIiBmaWxsPSJ1cmwoI2IpIiBzdHJva2U9IiM3NDYwYTQiIHN0cm9rZS13aWR0aD0iNyIvPgogICAgPHBhdGggZD0iTTQ5MCAzNDkgUTUxMiAyMzcgNTg1IDIzNCBRNjYzIDIyNyA3MTAgMzQ2IEw2NDIgMzU0IFE2MTUgMjk2IDU3OSAzMDQgUTU1MiAzMDYgNTU4IDM1MloiIGZpbGw9InVybCgjYikiIHN0cm9rZT0iIzc0NjBhNCIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgICA8cGF0aCBkPSJNMzE5IDI5NiBRMzY1IDI2MSAzOTQgMjkyIE01NTQgMjkzIFE2MTAgMjU0IDY1OSAzMDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U3Y2RmZiIgc3Ryb2tlLXdpZHRoPSIxMCIgb3BhY2l0eT0iLjU1Ii8+CiAgICA8cGF0aCBkPSJNMjQ3IDM0OCBRMjQ2IDMyMSAyNjcgMzEwIEwzMTkgMzE1IEwzMTIgMzU5IiBmaWxsPSIjYzhiNmVmIiBzdHJva2U9IiM3NDYwYTQiIHN0cm9rZS13aWR0aD0iNSIvPgogICAgPHBhdGggZD0iTTY5OSAzNTEgUTcyOCAzMjIgNzc1IDMzMCBRODIzIDMzOSA4NDQgMzgwIiBmaWxsPSJub25lIiBzdHJva2U9IiNjOGI2ZWYiIHN0cm9rZS13aWR0aD0iMzYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTY5OSAzNTEgUTcyOCAzMjIgNzc1IDMzMCBRODIzIDMzOSA4NDQgMzgwIiBmaWxsPSJub25lIiBzdHJva2U9IiM3NDYwYTQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNyIvPgogICAgPC9nPjwvc3ZnPg==", "tenis-preto.svg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IklsdXN0cmHDp8OjbyBkZSB0w6puaXMgY2FzdWFsIj4KICAgIDxkZWZzPgogICAgICA8bGluZWFyR3JhZGllbnQgaWQ9InVwcGVyIiB4MT0iMCIgeTE9IjAiIHgyPSIuNyIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNiYmMzZDAiLz48c3RvcCBvZmZzZXQ9Ii41NyIgc3RvcC1jb2xvcj0iIzYxNjk3MiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE2MWYyZSIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2lkZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2U0ZThlZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M5YzhjNCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icGF0Y2giIHgxPSIwIiB5MT0iMCIgeDI9Ii44IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzM2M2M0OSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE2MWYyZSIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxmaWx0ZXIgaWQ9InNoYWRvdyI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTUiLz48L2ZpbHRlcj4KICAgICAgPHBhdHRlcm4gaWQ9ImdyYWluIiB3aWR0aD0iMTMiIGhlaWdodD0iMTMiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIuOCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE0Ii8+PC9wYXR0ZXJuPgogICAgPC9kZWZzPgogICAgPGVsbGlwc2UgY3g9IjQ5MyIgY3k9IjQ3MyIgcng9IjM1NyIgcnk9IjMxIiBmaWxsPSIjNDAzZjQ2IiBvcGFjaXR5PSIuMTYiIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1LC03KSByb3RhdGUoLTEwIDUwNSAyOTgpIj4KICAgICAgPHBhdGggZD0iTTEwMSAzNDggUTEyNSAzMzMgMTU0IDMyNiBMMjQ5IDI5MCBMMzEzIDIxNiBRMzQxIDE3NiAzODQgMTc5IEw0NTAgMTg5IFE0ODcgMTkzIDUyNiAyMzUgTDYyOCAzMDYgUTY4NSAzMzIgNzM3IDMzMiBRNzkzIDMyOCA4MjUgMzQ3IFE4NTMgMzYyIDg1NiAzODkgTDg1MCA0MTYgUTg0MCA0NDMgNzg3IDQ0NyBMMjA1IDQ1NCBRMTIyIDQ1MSA5MiA0MjEgUTc1IDM5OCAxMDEgMzQ4WiIgZmlsbD0idXJsKCN1cHBlcikiIHN0cm9rZT0iIzE2MWYyZSIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgICAgIDxwYXRoIGQ9Ik0yNDQgMjkxIFEyNjAgMjQ0IDMxOCAyMDMgTDM1MSAxOTAgUTM5MCAxODMgNDE4IDIwMSBRMzg3IDI1NCAzNzkgMzI1IEwyNDUgMzcwWiIgZmlsbD0iIzM2M2M0OSIgb3BhY2l0eT0iLjk2Ii8+CiAgICAgIDxwYXRoIGQ9Ik0zMzAgMjA1IFEzNzUgMjA3IDQyNiAyMjEgUTQ2NSAyMzcgNDkwIDI2NyBMNTIxIDMxMyBMMzg4IDM0OSBRMzU5IDMyMiAzMjkgMjg2WiIgZmlsbD0iI2JiYzNkMCIgb3BhY2l0eT0iLjg4Ii8+CiAgICAgIDxwYXRoIGQ9Ik00NDggMjAwIFE0ODIgMjA5IDUxNCAyNDQgTDYyMiAzMTYgTDU4NyAzNjEgTDQ3MCAyOTMgUTQ0NSAyNTggNDQ4IDIwMFoiIGZpbGw9IiM2MTY5NzIiIHN0cm9rZT0iIzE2MWYyZSIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICAgIDxwYXRoIGQ9Ik01MzUgMjY5IFE1NjkgMjc4IDYyMSAzMTkgUTY2NSAzMzYgNzQyIDMzOSBMODIwIDM1NSBRODI3IDM2MyA4MjcgMzcyIFE3NzEgMzg1IDcyNCAzODIgUTY0NSAzNzUgNTg3IDM1OVoiIGZpbGw9IiNiYmMzZDAiIG9wYWNpdHk9Ii43Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xMTggMzQ1IFExNzAgMzMyIDIzMSAzMjggUTI1NyAzMTcgMjc4IDI5OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmJjM2QwIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgICAgPHBhdGggZD0iTTk1IDM4MyBRMTU2IDM5MiAyMzMgMzkwIEwzNzUgMzkwIFE0NzQgMzg3IDU3NyAzODMgUTc0MCAzNzkgODU4IDM5MCBMODQ4IDQyNSBRODE1IDQ1NyA3NDggNDYyIEwyMTUgNDYzIFExNDMgNDU5IDEwMiA0MzBaIiBmaWxsPSJ1cmwoI3NpZGUpIiBzdHJva2U9IiNjN2M2YzIiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgICA8cGF0aCBkPSJNMTA1IDQyMSBRMjg3IDQzNiA0NzcgNDMyIFE2NjIgNDMwIDg0NyA0MjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E5YTdhMyIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuOCIvPgogICAgICA8cGF0aCBkPSJNMTY1IDQzOSBMODA2IDQzNyIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIG9wYWNpdHk9Ii44Ii8+CiAgICAgIDxwYXRoIGQ9Ik00MzYgMjkwIFE0OTIgMzAwIDU0OCAzMjYgUTU4NCAzMzkgNjIzIDM0MiBMNTk1IDM2MiBRNTM3IDM1NiA0NzEgMzI3IFE0NDQgMzE2IDQxNiAzMDhaIiBmaWxsPSJ1cmwoI3BhdGNoKSIgc3Ryb2tlPSIjMTYxZjJlIiBzdHJva2Utd2lkdGg9IjQiLz4KICAgICAgPHBhdGggZD0iTTM3OCAyMTMgUTQxMiAyMjQgNDM3IDI0NCBRNDYwIDI2NSA0NzkgMjg2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjkzIi8+CiAgICAgIDxwYXRoIGQ9Ik0zNTggMjE4IEw0NDQgMjUwIE0zNDMgMjM5IEw0NjEgMjY5IE0zMjcgMjYwIEw0NjcgMjg5IE0zMDkgMjgwIEw0NDQgMzA5IiBzdHJva2U9IiNlN2U1ZGYiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNMzU4IDIxOCBMNDQ0IDI1MCBNMzQzIDIzOSBMNDYxIDI2OSBNMzI3IDI2MCBMNDY3IDI4OSBNMzA5IDI4MCBMNDQ0IDMwOSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNMTUwIDM0NiBRMjE3IDM1NiAyNTEgMzQ4IE02ODMgMzU2IFE3MzMgMzU0IDc5MCAzNjciIHN0cm9rZT0iIzE2MWYyZSIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBvcGFjaXR5PSIuMyIvPgogICAgICA8cGF0aCBkPSJNMTEyIDM0NyBRMTIzIDM2MyAxMjIgMzg5IE0xMzkgMzM5IFExNDggMzU2IDE0NCAzODkgTTE2NiAzMzEgUTE3MiAzNDcgMTY4IDM4OCIgc3Ryb2tlPSIjMTYxZjJlIiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9Ii4xOSIvPgogICAgICA8cGF0aCBkPSJNMTAxIDM0OCBRMTI1IDMzMyAxNTQgMzI2IEwyNDkgMjkwIEwzMTMgMjE2IFEzNDEgMTc2IDM4NCAxNzkgTDQ1MCAxODkgUTQ4NyAxOTMgNTI2IDIzNSBMNjI4IDMwNiBRNjg1IDMzMiA3MzcgMzMyIFE3OTMgMzI4IDgyNSAzNDcgUTg1MyAzNjIgODU2IDM4OSIgZmlsbD0idXJsKCNncmFpbikiIG9wYWNpdHk9Ii4zNCIvPgogICAgPC9nPgogICAgPC9zdmc+"};</script>
+<script>
+/** Catálogo exclusivamente ilustrativo para a proposta de redesign. Não corresponde ao estoque real. */
+window.PASSO_LEVE_PRODUCTS = [
+  { id: 1, title: 'Tênis Urban Flow', category: 'Tênis', group: 'Masculino', price: 89.90, image: 'tenis-azul.svg', tone: 'blue', label: 'Novo' },
+  { id: 2, title: 'Sandália Sunset', category: 'Feminino', group: 'Sandálias', price: 59.90, image: 'sandalia-coral.svg', tone: 'peach', label: 'Em destaque' },
+  { id: 3, title: 'Tênis Soft Classic', category: 'Tênis', group: 'Feminino', price: 79.90, image: 'tenis-creme.svg', tone: 'cream', label: '' },
+  { id: 4, title: 'Mocassim Heritage', category: 'Masculino', group: 'Mocassins', price: 94.90, image: 'mocassim-caramelo.svg', tone: 'sand', label: 'Favorito' },
+  { id: 5, title: 'Tênis Mini Pop', category: 'Infantil', group: 'Tênis', price: 54.90, image: 'tenis-rosa.svg', tone: 'pink', label: '' },
+  { id: 6, title: 'Sandália Lavanda', category: 'Feminino', group: 'Sandálias', price: 64.90, image: 'sandalia-lilas.svg', tone: 'lavender', label: 'Novo' },
+  { id: 7, title: 'Tênis Street On', category: 'Tênis', group: 'Masculino', price: 99.90, image: 'tenis-preto.svg', tone: 'gray', label: '' },
+  { id: 8, title: 'Tênis Nature Move', category: 'Tênis', group: 'Feminino', price: 84.90, image: 'tenis-verde.svg', tone: 'green', label: '' },
+];
+
+</script>
+<script>
+/**
+ * Complemento visual do catálogo público (somente leitura).
+ * Mantém SEMPRE o hero e os cards de categorias no HTML. Quando houver
+ * imagens públicas legíveis, usa-as como destaque e volta aos SVGs locais
+ * automaticamente se o host externo bloquear o carregamento.
+ */
+(() => {
+  'use strict';
+  const normal = (value) => String(value ?? '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const publicText = (product) => normal([product.title, product.category, product.group].join(' '));
+  const regex = {
+    'Tênis': /\b(tenis|sneaker|sapateni[s]?|esportivo[s]?)\b/,
+    'Feminino': /\b(feminin[oa]|mulher|mulheres|sandalia[s]?|rasteir[ao]|sapatilha[s]?|scarpin[s]?|mule[s]?|salto[s]?|tamanco[s]?|papete[s]?)\b/,
+    'Masculino': /\b(masculin[oa]|homem|homens|mocassim|mocassins|social masculino)\b/,
+    'Infantil': /\b(infantil|infantis|juvenil|juvenis|crianca[s]?|menina[s]?|menino[s]?|bebe[s]?|baby|kids?|kid)\b/
+  };
+  window.PASSO_LEVE_MATCHES_CATEGORY = (product, category) => {
+    if (category === 'Todos') return true;
+    const txt = publicText(product);
+    return Boolean(regex[category]?.test(txt)) || product.category === category || product.group === category;
+  };
+
+  // Esta função nunca remove as duas seções enviadas como referência.
+  function replaceImage(img, product, owner, extraClass) {
+    if (!img || !product || !/^https?:\/\//i.test(product.image)) return;
+    if (!img.dataset.fallbackSrc) {
+      img.dataset.fallbackSrc = img.getAttribute('src');
+      img.dataset.fallbackAlt = img.getAttribute('alt') || '';
+    }
+    if (!img.dataset.fallbackHandlerAttached) {
+      img.dataset.fallbackHandlerAttached = 'true';
+      img.addEventListener('error', () => {
+        if (img.getAttribute('src') === img.dataset.fallbackSrc) return;
+        img.src = img.dataset.fallbackSrc;
+        img.alt = img.dataset.fallbackAlt;
+        owner.classList.remove(extraClass);
+      });
+    }
+    img.referrerPolicy = 'no-referrer';
+    img.alt = `Fotografia do catálogo público: ${product.title}`;
+    owner.classList.add(extraClass);
+    img.src = product.image;
+  }
+
+  /* Destaques: fotos sem moldura e monograma quando não há imagem. */
+  const HERO_COUNT = 5;
+  let heroList = [];
+  let heroIndex = 0;
+  let heroTimer = null;
+  let userPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.querySelector('.hero-stage');
+  const img = hero?.querySelector('.hero-shoe');
+  const status = document.querySelector('#hero-loading-text');
+  const pauseButton = document.querySelector('#hero-pause');
+  const failedPhotos = new Set();
+  let photoTimeout = null;
+
+  function paintHero(index) {
+    const product = heroList[index];
+    if (!hero || !img || !product) return;
+    heroIndex = index;
+    const isLive = /^https?:\/\//i.test(product.image);
+    const failed = isLive && failedPhotos.has(product.image);
+    const name = document.querySelector('#hero-product-name');
+    const meta = document.querySelector('#hero-product-meta');
+    const counter = document.querySelector('#hero-counter');
+    const price = Number.isFinite(product.price)
+      ? product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : '';
+    const title = product.title || 'Calçado em destaque';
+    if (name) name.textContent = title.replace(/^Foto do produto:\s*/i, 'Calçado · ref. ');
+    if (meta) meta.textContent = failed ? 'Foto externa indisponível'
+      : [price, isLive ? 'Preço no catálogo público' : 'Preço ilustrativo'].filter(Boolean).join(' · ');
+    if (counter) counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(heroList.length).padStart(2, '0')}`;
+    clearTimeout(photoTimeout);
+    hero.classList.remove('hero-live-photo');
+    hero.classList.remove('hero-local-photo');
+    hero.classList.toggle('hero-photo-loading', isLive && !failed);
+    const monogram = document.querySelector('#hero-monogram');
+    if (monogram) monogram.textContent = title.replace(/^Foto do produto:\s*/i, '').split(/\s+/).filter(Boolean).slice(0, 2).map(word => word[0]).join('').toUpperCase() || 'PL';
+    img.hidden = true;
+    img.removeAttribute('src');
+    img.referrerPolicy = 'no-referrer';
+    img.alt = `Fotografia: ${title}`;
+    if (status) status.textContent = failed ? 'Foto indisponível' : isLive ? 'Carregando foto…' : 'Vitrine ilustrativa';
+    if (!isLive && product.image) {
+      img.src = window.PASSO_LEVE_ASSETS?.[product.image] || `./assets/${product.image}`;
+      img.alt = `Ilustração: ${title}`;
+      img.hidden = false;
+      hero.classList.add('hero-local-photo');
+    } else if (isLive && !failed) {
+      img.src = product.image;
+      photoTimeout = setTimeout(() => {
+        if (heroList[heroIndex] !== product || !hero.classList.contains('hero-photo-loading')) return;
+        failedPhotos.add(product.image);
+        paintHero(heroIndex);
+      }, 12000);
+      if (img.complete && img.naturalWidth) showLoadedPhoto();
+    }
+  }
+  function showLoadedPhoto() {
+    const product = heroList[heroIndex];
+    if (!product || img.getAttribute('src') !== product.image || !img.naturalWidth) return;
+    clearTimeout(photoTimeout);
+    hero.classList.remove('hero-photo-loading');
+    hero.classList.add('hero-live-photo');
+    img.hidden = false;
+    if (status) status.textContent = 'Catálogo público';
+  }
+  function stopHeroRotation() {
+    if (heroTimer) clearInterval(heroTimer);
+    heroTimer = null;
+  }
+  function resumeHeroRotation() {
+    stopHeroRotation();
+    if (userPaused || document.hidden || heroList.length < 2 || hero?.matches(':hover, :focus-within')) return;
+    heroTimer = setInterval(() => paintHero((heroIndex + 1) % heroList.length), 5000);
+  }
+  function startHeroRotation(products) {
+    if (!hero || !Array.isArray(products) || !products.length) return;
+    stopHeroRotation();
+    const pool = [...products];
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    heroList = pool.slice(0, HERO_COUNT);
+    paintHero(0);
+    for (const selector of ['#hero-prev', '#hero-next', '#hero-pause']) {
+      const button = document.querySelector(selector);
+      if (button) button.disabled = heroList.length < 2;
+    }
+    resumeHeroRotation();
+  }
+  if (img) {
+    img.addEventListener('load', showLoadedPhoto);
+    img.addEventListener('error', () => {
+      const product = heroList[heroIndex];
+      if (!product || !/^https?:\/\//i.test(img.getAttribute('src') || '')) return;
+      failedPhotos.add(product.image);
+      paintHero(heroIndex);
+    });
+  }
+  for (const [selector, step] of [['#hero-prev', -1], ['#hero-next', 1]]) {
+    document.querySelector(selector)?.addEventListener('click', () => {
+      paintHero((heroIndex + step + heroList.length) % heroList.length);
+      resumeHeroRotation();
+    });
+  }
+  pauseButton?.addEventListener('click', () => {
+    userPaused = !userPaused;
+    pauseButton.setAttribute('aria-pressed', String(userPaused));
+    pauseButton.setAttribute('aria-label', userPaused ? 'Retomar troca automática' : 'Pausar troca automática');
+    pauseButton.innerHTML = userPaused
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7Z"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>';
+    resumeHeroRotation();
+  });
+  if (userPaused && pauseButton) {
+    pauseButton.setAttribute('aria-pressed', 'true');
+    pauseButton.setAttribute('aria-label', 'Retomar troca automática');
+    pauseButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7Z"/></svg>';
+  }
+  hero?.addEventListener('mouseenter', stopHeroRotation);
+  hero?.addEventListener('mouseleave', resumeHeroRotation);
+  hero?.addEventListener('focusin', stopHeroRotation);
+  hero?.addEventListener('focusout', () => setTimeout(resumeHeroRotation, 0));
+  document.addEventListener('visibilitychange', resumeHeroRotation);
+
+  window.PASSO_LEVE_SYNC_FEATURED = (products) => {
+    if (!Array.isArray(products) || !products.length) return;
+    startHeroRotation(products);
+
+    const used = new Set();
+    for (const card of document.querySelectorAll('.category-card[data-category]')) {
+      const matchingProduct = products.find(p => !used.has(p.id) && window.PASSO_LEVE_MATCHES_CATEGORY(p, card.dataset.category));
+      if (!matchingProduct) continue; // se não há categoria identificável, mantém SVG original
+      used.add(matchingProduct.id);
+      replaceImage(card.querySelector('img'), matchingProduct, card, 'category-live-photo');
+    }
+
+    const story = document.querySelector('.story-visual');
+    if (story) {
+      const storyProduct = products.find(p => !used.has(p.id)) || products[0];
+      replaceImage(story.querySelector('img'), storyProduct, story, 'story-live-photo');
+    }
+  };
+
+  // Giro inicial com a vitrine ilustrativa (8 itens locais -> 5 aleatórios).
+  // Quando o catálogo ao vivo carregar, SYNC_FEATURED re-sorteia com fotos reais.
+  if (Array.isArray(window.PASSO_LEVE_PRODUCTS) && window.PASSO_LEVE_PRODUCTS.length) {
+    startHeroRotation(window.PASSO_LEVE_PRODUCTS);
+  }
+})();
+
+</script>
+<script>
+(() => {
+  'use strict';
+  const products = [...(window.PASSO_LEVE_PRODUCTS || [])];
+  const $ = (selector) => document.querySelector(selector);
+  const grid = $('#product-grid');
+  const filters = Array.from(document.querySelectorAll('.filter'));
+  const asset = (filename) => window.PASSO_LEVE_ASSETS?.[filename] || `./assets/${filename}`;
+  const escapeText = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
+  const money = (value) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+  const state = { category: 'Todos', term: '', price: 'all', onlyFavorites: false, favorites: new Set(), cart: [] };
+
+  function loadPersisted() {
+    try {
+      const raw = localStorage.getItem('passo-leve-v1');
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (Array.isArray(saved.favorites)) state.favorites = new Set(saved.favorites.filter(Number.isSafeInteger));
+      if (Array.isArray(saved.cart)) state.cart = saved.cart.filter(Number.isSafeInteger).slice(0, 99);
+    } catch { /* armazenamento indisponível: mantém sessão em memória */ }
+  }
+  function persist() {
+    try {
+      localStorage.setItem('passo-leve-v1', JSON.stringify({ favorites: [...state.favorites], cart: state.cart }));
+    } catch { /* modo privado ou file:// restrito: ignora */ }
+  }
+  let toastTimer;
+  let lastFocusedElement;
+
+  function getFiltered() {
+    return products.filter((product) => {
+      const matchesCategory = window.PASSO_LEVE_MATCHES_CATEGORY
+        ? window.PASSO_LEVE_MATCHES_CATEGORY(product, state.category)
+        : (state.category === 'Todos' || [product.category, product.group].includes(state.category));
+      const matchesText = `${product.title} ${product.category} ${product.group}`.toLocaleLowerCase('pt-BR').includes(state.term.toLocaleLowerCase('pt-BR'));
+      const matchesPrice = state.price === 'all' ? true
+        : state.price === 'upto60' ? product.price <= 60
+        : state.price === 'upto90' ? product.price <= 90
+        : state.price === 'above90' ? product.price > 90
+        : true;
+      return matchesCategory && matchesText && matchesPrice && (!state.onlyFavorites || state.favorites.has(product.id));
+    });
+  }
+
+  function iconHeart() {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 5.8a5.1 5.1 0 0 0-7.2 0L12 7.1l-1.3-1.3a5.1 5.1 0 0 0-7.2 7.2L12 21l8.5-8a5.1 5.1 0 0 0 0-7.2Z"/></svg>';
+  }
+
+  function productCard(product) {
+    const favorite = state.favorites.has(product.id);
+    const name = escapeText(product.title);
+    const group = escapeText(product.group);
+    const label = escapeText(product.label);
+    const visual = `<img src="${escapeText(asset(product.image))}" alt="Ilustração de ${name}" loading="lazy" />`;
+    return `<article class="product-card">
+      <div class="product-image-wrap tone-${escapeText(product.tone)}">
+        ${label ? `<span class="product-badge">${label}</span>` : ''}
+        <button type="button" class="product-favorite ${favorite ? 'is-favorite' : ''}" data-favorite="${product.id}" aria-label="${favorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}: ${name}" aria-pressed="${favorite}">${iconHeart()}</button>
+        ${visual}
+        <button type="button" class="product-quick" data-add="${product.id}">Adicionar à sacola +</button>
+      </div>
+      <div class="product-details"><span class="product-group">${group}</span><h3 class="product-name">${name}</h3><div class="product-price">${money(product.price)} <small>preço ilustrativo</small></div></div>
+    </article>`;
+  }
+
+  function renderProducts() {
+    const shown = getFiltered();
+    grid.innerHTML = shown.map(productCard).join('');
+    $('#results-count').textContent = `${shown.length} ${shown.length === 1 ? 'produto' : 'produtos'} ilustrativos`;
+    const emptyBox = $('#empty-products');
+    emptyBox.hidden = shown.length > 0;
+    grid.hidden = shown.length === 0;
+    const emptyTitle = $('#empty-title');
+    const emptyText = $('#empty-text');
+    if (shown.length === 0 && emptyTitle && emptyText) {
+      if (state.onlyFavorites && state.favorites.size === 0) {
+        emptyTitle.textContent = 'Você ainda não favoritou nada.';
+        emptyText.textContent = 'Toque no coração de um produto para guardá-lo aqui. Fica salvo neste navegador.';
+      } else if (state.term) {
+        emptyTitle.textContent = `Nada ilustrativo para “${state.term}”.`;
+        emptyText.textContent = 'Experimente outro termo ou veja os oito itens do catálogo.';
+      } else {
+        emptyTitle.textContent = 'Nenhum resultado por aqui.';
+        emptyText.textContent = 'Experimente outro termo ou volte a ver todos os produtos.';
+      }
+    }
+    filters.forEach((button) => {
+      const active = button.dataset.filter === state.category && !state.onlyFavorites;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    document.querySelectorAll('#price-filters .price-chip').forEach((button) => {
+      const active = button.dataset.price === state.price && !state.onlyFavorites;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  function syncHashToCollection(replace = true) {
+    try {
+      if (replace) history.replaceState(null, '', '#colecao');
+      else location.hash = '#colecao';
+    } catch { /* file:// ou sandbox: ignora */ }
+  }
+
+  function setCategory(category) {
+    state.category = category;
+    state.onlyFavorites = false;
+    state.term = '';
+    const desktop = $('#search-field');
+    const mobile = $('#search-mobile-field');
+    if (desktop) desktop.value = '';
+    if (mobile) mobile.value = '';
+    renderProducts();
+    syncHashToCollection(true);
+  }
+
+  function showToast(message) {
+    const toast = $('#toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+
+  function updateCounters() {
+    $('#cart-count').textContent = String(state.cart.length);
+    const count = $('#favorites-count');
+    count.textContent = String(state.favorites.size);
+    count.classList.toggle('counter-hidden', state.favorites.size === 0);
+    persist();
+  }
+
+  function addToCart(id) {
+    const product = products.find((item) => item.id === id);
+    if (!product) return;
+    state.cart.push(id);
+    updateCounters();
+    showToast(`${product.title} adicionado à sacola de teste`);
+    if (!$('#side-drawer').hidden) renderDrawer();
+  }
+
+  function renderDrawer() {
+    const root = $('#drawer-items');
+    const total = state.cart.reduce((sum, id) => sum + (products.find((p) => p.id === id)?.price || 0), 0);
+    $('#drawer-total').textContent = money(total);
+    if (!state.cart.length) {
+      root.innerHTML = '<div class="drawer-empty"><div class="drawer-empty-icon">♡</div><b>Sua sacola está vazia.</b>Explore a coleção e teste a experiência de adicionar produtos.</div>';
+      return;
+    }
+    root.innerHTML = state.cart.map((id, index) => {
+      const product = products.find((p) => p.id === id);
+      if (!product) return '';
+      const thumb = `<img src="${escapeText(asset(product.image))}" alt="Ilustração de ${escapeText(product.title)}" loading="lazy" />`;
+      return `<div class="drawer-item">${thumb}<div class="drawer-item-details"><b>${escapeText(product.title)}</b><small>Produto de demonstração</small><span>${money(product.price)}</span></div><button type="button" data-remove="${index}" aria-label="Remover ${escapeText(product.title)} da sacola">×</button></div>`;
+    }).join('');
+  }
+
+  function openDrawer() {
+    lastFocusedElement = document.activeElement;
+    renderDrawer();
+    $('#drawer-overlay').hidden = false;
+    $('#side-drawer').hidden = false;
+    document.body.classList.add('body-locked');
+    $('#close-drawer').focus();
+  }
+  function closeDrawer() {
+    $('#drawer-overlay').hidden = true;
+    $('#side-drawer').hidden = true;
+    document.body.classList.remove('body-locked');
+    lastFocusedElement?.focus();
+  }
+
+  function doSearch(value) {
+    state.term = String(value || '').trim();
+    state.category = 'Todos';
+    state.price = 'all';
+    state.onlyFavorites = false;
+    renderProducts();
+    syncHashToCollection(true);
+    const target = $('#colecao');
+    if (target) target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }
+
+  const priceFilters = $('#price-filters');
+  if (priceFilters) {
+    priceFilters.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-price]');
+      if (!button) return;
+      state.price = button.dataset.price || 'all';
+      state.onlyFavorites = false;
+      renderProducts();
+      syncHashToCollection(true);
+    });
+  }
+  const popularBox = $('#popular-searches');
+  if (popularBox) {
+    popularBox.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-search]');
+      if (!button) return;
+      doSearch(button.dataset.search || '');
+    });
+  }
+  $('#product-filters').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-filter]');
+    if (!button) return;
+    setCategory(button.dataset.filter);
+  });
+  document.querySelectorAll('.category-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      setCategory(card.dataset.category);
+      const target = $('#colecao');
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+  // Links do menu usam href="#colecao" nativo: mantém histórico/voltar funcionando.
+  // O JS só aplica o filtro; a rolagem é do navegador.
+  document.querySelectorAll('[data-category-link]').forEach((link) => {
+    link.addEventListener('click', () => {
+      state.category = link.dataset.categoryLink || 'Todos';
+      state.onlyFavorites = false;
+      state.term = '';
+      const desktop = $('#search-field');
+      const mobile = $('#search-mobile-field');
+      if (desktop) desktop.value = '';
+      if (mobile) mobile.value = '';
+      renderProducts();
+      closeMenu();
+    });
+  });
+  grid.addEventListener('click', (event) => {
+    const fav = event.target.closest('[data-favorite]');
+    const add = event.target.closest('[data-add]');
+    if (fav) {
+      const id = Number(fav.dataset.favorite);
+      if (state.favorites.has(id)) state.favorites.delete(id);
+      else state.favorites.add(id);
+      updateCounters();
+      renderProducts();
+    } else if (add) addToCart(Number(add.dataset.add));
+  });
+  $('#favorites-button').addEventListener('click', () => {
+    state.onlyFavorites = !state.onlyFavorites;
+    state.category = 'Todos';
+    state.price = 'all';
+    state.term = '';
+    const desktop = $('#search-field');
+    const mobile = $('#search-mobile-field');
+    if (desktop) desktop.value = '';
+    if (mobile) mobile.value = '';
+    renderProducts();
+    syncHashToCollection(true);
+    const target = $('#colecao');
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+    showToast(state.onlyFavorites ? 'Exibindo seus favoritos' : 'Exibindo a coleção completa');
+  });
+  $('#cart-button').addEventListener('click', openDrawer);
+  $('#close-drawer').addEventListener('click', closeDrawer);
+  $('.drawer-visit').addEventListener('click', closeDrawer);
+  $('#drawer-overlay').addEventListener('click', closeDrawer);
+  $('#drawer-items').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-remove]');
+    if (!button) return;
+    state.cart.splice(Number(button.dataset.remove), 1);
+    renderDrawer();
+    updateCounters();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !$('#side-drawer').hidden) closeDrawer();
+    if (event.key === 'Tab' && !$('#side-drawer').hidden) {
+      const focusables = [...$('#side-drawer').querySelectorAll('a,button,[tabindex]:not([tabindex="-1"])')].filter(el => !el.disabled);
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+  });
+  ['#search-desktop','#search-mobile'].forEach((selector) => {
+    $(selector).addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = $(selector).querySelector('input').value;
+      doSearch(value);
+    });
+  });
+  $('#clear-filters').addEventListener('click', () => {
+    state.price = 'all';
+    setCategory('Todos');
+  });
+  function closeMenu() {
+    $('#mobile-menu').hidden = true;
+    $('#mobile-menu-button').setAttribute('aria-expanded', 'false');
+    $('#mobile-menu-button').setAttribute('aria-label', 'Abrir menu');
+  }
+  $('#mobile-menu-button').addEventListener('click', () => {
+    const open = $('#mobile-menu').hidden;
+    $('#mobile-menu').hidden = !open;
+    $('#mobile-menu-button').setAttribute('aria-expanded', String(open));
+    $('#mobile-menu-button').setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  });
+  $('#mobile-menu').addEventListener('click', (event) => { if (event.target.closest('a')) closeMenu(); });
+  grid.addEventListener('error', (event) => {
+    // Imagens do hero/categorias têm dono próprio (featured-catalog.js): não interferir.
+    if (!(event.target instanceof HTMLImageElement)) return;
+    if (event.target.dataset.fallbackSrc) return;
+    if (!event.target.dataset.imageFallback) {
+      event.target.dataset.imageFallback = 'true';
+      event.target.src = asset('tenis-creme.svg');
+      event.target.alt = 'Foto indisponível no domínio de origem — ilustração substituta';
+    }
+  }, true);
+  loadPersisted();
+  renderProducts();
+  updateCounters();
+})();
+
+</script>
+</body>
+</html>
