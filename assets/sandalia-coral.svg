@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="Ilustração de sandália">
+    <defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f1a48b"/><stop offset="1" stop-color="#9d483b"/></linearGradient><filter id="s"><feGaussianBlur stdDeviation="16"/></filter></defs>
+    <ellipse cx="487" cy="453" rx="331" ry="30" fill="#363039" opacity=".15" filter="url(#s)"/>
+    <g transform="translate(10 -13) rotate(-11 480 310)">
+    <path d="M120 380 Q163 342 258 346 Q353 356 480 346 Q622 328 751 346 Q824 357 846 383 Q864 409 831 424 Q742 455 510 452 L263 451 Q148 450 111 424 Q96 400 120 380Z" fill="#f7ddcb" stroke="#9d483b" stroke-width="7"/>
+    <path d="M111 406 Q179 429 289 429 L593 428 Q759 429 842 400" fill="none" stroke="#9d483b" stroke-width="5" opacity=".3"/>
+    <path d="M258 350 Q288 252 346 239 Q403 229 439 295 L482 347 L408 355 Q387 306 351 306 Q324 307 319 358Z" fill="url(#b)" stroke="#9d483b" stroke-width="7"/>
+    <path d="M490 349 Q512 237 585 234 Q663 227 710 346 L642 354 Q615 296 579 304 Q552 306 558 352Z" fill="url(#b)" stroke="#9d483b" stroke-width="7"/>
+    <path d="M319 296 Q365 261 394 292 M554 293 Q610 254 659 306" fill="none" stroke="#f8cf91" stroke-width="10" opacity=".55"/>
+    <path d="M247 348 Q246 321 267 310 L319 315 L312 359" fill="#f1a48b" stroke="#9d483b" stroke-width="5"/>
+    <path d="M699 351 Q728 322 775 330 Q823 339 844 380" fill="none" stroke="#f1a48b" stroke-width="36" stroke-linecap="round"/>
+    <path d="M699 351 Q728 322 775 330 Q823 339 844 380" fill="none" stroke="#9d483b" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+    </g></svg>

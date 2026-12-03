@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="Ilustração de mocassim">
+    <defs><linearGradient id="upper" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#ad784c"/><stop offset="1" stop-color="#654225"/></linearGradient><filter id="s"><feGaussianBlur stdDeviation="15"/></filter></defs>
+    <ellipse cx="490" cy="448" rx="350" ry="28" fill="#252529" opacity=".14" filter="url(#s)"/>
+    <g transform="translate(12 -10) rotate(-8 480 330)">
+      <path d="M94 363 Q143 318 212 315 L321 274 Q388 245 477 275 L609 326 Q699 334 770 338 Q818 342 844 368 Q862 399 839 424 Q813 440 747 443 L196 450 Q110 443 95 415Z" fill="url(#upper)" stroke="#654225" stroke-width="7"/>
+      <path d="M236 325 Q292 293 353 290 Q404 290 460 313 L567 350 Q532 375 460 376 L279 367 Q240 352 236 325Z" fill="#cf9865" opacity=".73" stroke="#654225" stroke-width="5"/>
+      <path d="M265 334 Q364 355 499 352" fill="none" stroke="#ad784c" stroke-width="14" stroke-linecap="round"/>
+      <path d="M290 320 Q359 314 440 336" fill="none" stroke="#654225" stroke-width="7"/>
+      <path d="M107 411 Q241 430 469 421 Q686 417 843 401 L839 429 Q788 452 650 454 L198 455 Q127 453 107 432Z" fill="#f4d9b1" stroke="#654225" stroke-width="5"/>
+      <path d="M205 346 Q184 371 198 394 M709 352 Q737 367 759 391" stroke="#654225" fill="none" stroke-width="4" opacity=".24"/>
+    </g></svg>

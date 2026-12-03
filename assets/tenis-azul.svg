@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="Ilustração de tênis casual">
+    <defs>
+      <linearGradient id="upper" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#e8efff"/><stop offset=".57" stop-color="#c8d7fb"/><stop offset="1" stop-color="#2845a0"/></linearGradient>
+      <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#eff2f3"/><stop offset="1" stop-color="#c9c8c4"/></linearGradient>
+      <linearGradient id="patch" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#8199dc"/><stop offset="1" stop-color="#2845a0"/></linearGradient>
+      <filter id="shadow"><feGaussianBlur stdDeviation="15"/></filter>
+      <pattern id="grain" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#fff" opacity=".14"/></pattern>
+    </defs>
+    <ellipse cx="493" cy="473" rx="357" ry="31" fill="#403f46" opacity=".16" filter="url(#shadow)"/>
+    <g transform="translate(5,-7) rotate(-10 505 298)">
+      <path d="M101 348 Q125 333 154 326 L249 290 L313 216 Q341 176 384 179 L450 189 Q487 193 526 235 L628 306 Q685 332 737 332 Q793 328 825 347 Q853 362 856 389 L850 416 Q840 443 787 447 L205 454 Q122 451 92 421 Q75 398 101 348Z" fill="url(#upper)" stroke="#2845a0" stroke-width="7"/>
+      <path d="M244 291 Q260 244 318 203 L351 190 Q390 183 418 201 Q387 254 379 325 L245 370Z" fill="#8199dc" opacity=".96"/>
+      <path d="M330 205 Q375 207 426 221 Q465 237 490 267 L521 313 L388 349 Q359 322 329 286Z" fill="#e8efff" opacity=".88"/>
+      <path d="M448 200 Q482 209 514 244 L622 316 L587 361 L470 293 Q445 258 448 200Z" fill="#c8d7fb" stroke="#2845a0" stroke-width="6"/>
+      <path d="M535 269 Q569 278 621 319 Q665 336 742 339 L820 355 Q827 363 827 372 Q771 385 724 382 Q645 375 587 359Z" fill="#e8efff" opacity=".7"/>
+      <path d="M118 345 Q170 332 231 328 Q257 317 278 299" fill="none" stroke="#e8efff" stroke-width="12" stroke-linecap="round"/>
+      <path d="M95 383 Q156 392 233 390 L375 390 Q474 387 577 383 Q740 379 858 390 L848 425 Q815 457 748 462 L215 463 Q143 459 102 430Z" fill="url(#side)" stroke="#c7c6c2" stroke-width="6"/>
+      <path d="M105 421 Q287 436 477 432 Q662 430 847 420" fill="none" stroke="#a9a7a3" stroke-width="3" opacity=".8"/>
+      <path d="M165 439 L806 437" stroke="#fff" stroke-width="7" opacity=".8"/>
+      <path d="M436 290 Q492 300 548 326 Q584 339 623 342 L595 362 Q537 356 471 327 Q444 316 416 308Z" fill="url(#patch)" stroke="#2845a0" stroke-width="4"/>
+      <path d="M378 213 Q412 224 437 244 Q460 265 479 286" fill="none" stroke="#fff" stroke-width="25" stroke-linecap="round" opacity=".93"/>
+      <path d="M358 218 L444 250 M343 239 L461 269 M327 260 L467 289 M309 280 L444 309" stroke="#e7e5df" stroke-width="11" stroke-linecap="round"/>
+      <path d="M358 218 L444 250 M343 239 L461 269 M327 260 L467 289 M309 280 L444 309" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+      <path d="M150 346 Q217 356 251 348 M683 356 Q733 354 790 367" stroke="#2845a0" stroke-width="3" fill="none" opacity=".3"/>
+      <path d="M112 347 Q123 363 122 389 M139 339 Q148 356 144 389 M166 331 Q172 347 168 388" stroke="#2845a0" stroke-width="3" opacity=".19"/>
+      <path d="M101 348 Q125 333 154 326 L249 290 L313 216 Q341 176 384 179 L450 189 Q487 193 526 235 L628 306 Q685 332 737 332 Q793 328 825 347 Q853 362 856 389" fill="url(#grain)" opacity=".34"/>
+    </g>
+    </svg>
