@@ -127,3 +127,6 @@
 .hero-stage.hero-local-photo .hero-placeholder{display:none}
 .hero-stage.hero-local-photo .hero-shoe{object-fit:contain;padding:7%;background:#edf0f5}
 
+
+/* Fotos reais nas caixas: sem sombra quadrada */
+.category-card.category-live-photo img,.story-visual.story-live-photo img{filter:none}
