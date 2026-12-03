@@ -34,14 +34,19 @@ jobs:
               'tenis-preto': 40163,
               'tenis-verde': 96592,
           }
+          fallback = {"tenis-azul":"https://images.tcdn.com.br/img/img_prod/1374827/sapatenis_tenis_casual_masculino_ajuste_elastico_bardone_9_4_dcaa73cfa05b3e563c6824704dd3ed33.jpg","sandalia-coral":"https://havaianas.ph/cdn/shop/files/4148966_5568_A_1_2bfa9d00-e3b1-41e7-bf50-25aec3ebad5d_1024x1024.png?v=1721982518","tenis-creme":"https://images.tcdn.com.br/img/img_prod/1415340/tnis_anacapri_calado_feminino_fechado_em_sinttico_1_20260518171119_27b718c05bbc.jpg","mocassim-caramelo":"https://images.tcdn.com.br/img/img_prod/707932/mocassim_masculino_couro_legitimo_preto_scarpazi_3205w_495_1_fd3f86b15c599f6906b10b66db58b5ee.jpg","tenis-rosa":"https://static.zattini.com.br/produtos/tenis-feminino-casual-adulto-original-dia-a-dia/18/LUR-0114-018/LUR-0114-018_zoom1.jpg?ts=1701695836","sandalia-lilas":"https://home.ripley.com.pe/Attachment/WOP_5/2026329411943/2026329411943_2.jpg","tenis-preto":"https://static.dafiti.com.br/p/Malbork-Tenis-Masculino-Malbork-Couro-Preto-Casual-Confortavel-65036P-5436-09260251-1-zoom.jpg","tenis-verde":"https://static.qns.digital/img/p/3/1/4/4/2/4/1/3144241.jpg"}
           session = requests.Session()
-          session.headers.update({'User-Agent':'Mozilla/5.0 (compatible; PassoLeveSchoolProject/1.0)'})
+          session.headers.update({'User-Agent':'Mozilla/5.0'})
           done = {}
           for name, pid in products.items():
               page = f'https://mobilestock.com.br/produto/{pid}'
-              response = session.get(page, timeout=30)
-              response.raise_for_status()
-              soup = BeautifulSoup(response.text, 'html.parser')
+              try:
+                  response = session.get(page, timeout=15)
+                  response.raise_for_status()
+                  soup = BeautifulSoup(response.text, 'html.parser')
+              except requests.RequestException as e:
+                  print('Página de origem indisponível:', name, str(e))
+                  soup = BeautifulSoup('', 'html.parser')
               candidates = []
               for img in soup.find_all('img'):
                   alt = img.get('alt','').lower()
@@ -53,6 +58,7 @@ jobs:
               for meta in soup.select('meta[property="og:image"], meta[name="twitter:image"]'):
                   if meta.get('content'):
                       candidates.append(meta['content'])
+              candidates.append(fallback[name])
               for url in dict.fromkeys(candidates):
                   if url.startswith(('data:', 'blob:')): continue
                   url = urljoin(page,url)
@@ -68,7 +74,7 @@ jobs:
                       canvas.save(out,format='JPEG',quality=85,optimize=True)
                       b64=base64.b64encode(out.getvalue()).decode()
                       Path(f'assets/{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="900" viewBox="0 0 900 900"><image width="900" height="900" href="data:image/jpeg;base64,{b64}" xlink:href="data:image/jpeg;base64,{b64}"/></svg>')
-                      done[name] = page
+                      done[name] = url if url == fallback[name] else page
                       print('OK',name, pid)
                       break
                   except (requests.RequestException, OSError, ValueError) as e:
@@ -76,7 +82,7 @@ jobs:
               time.sleep(1)
           if len(done) != len(products):
               raise SystemExit(f'Baixadas apenas {len(done)} de {len(products)} fotos; nenhuma alteração será publicada.')
-          Path('assets/CREDITOS.md').write_text('# Créditos das fotografias\n\nFotografias dos fornecedores exibidas no catálogo público Mobile Stock, usadas como referência visual neste projeto escolar fictício, sem venda real. Nomes e preços do projeto são ilustrativos.\n\n'+'\n'.join(f'- {k}: {v}' for k,v in done.items())+'\n')
+          Path('assets/CREDITOS.md').write_text('# Créditos das fotografias\n\nFotografias de catálogos públicos, priorizando Mobile Stock e usando outras lojas quando a página original estiver indisponível. Referências visuais para projeto escolar fictício, sem venda real. Nomes e preços do projeto são ilustrativos.\n\n'+'\n'.join(f'- {k}: {v}' for k,v in done.items())+'\n')
           PY
       - name: Salvar fotos no repositório
         run: |
