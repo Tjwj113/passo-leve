@@ -1,26 +1,26 @@
-# Passo Leve — Loja de calçados
+# Montier — Vista sua essência
 
-Projeto escolar de loja virtual fictícia. Não realiza vendas, pagamentos ou cadastros reais.
+Site de uma marca **fictícia** de roupas e ecobags criada para um trabalho escolar. Não realiza vendas, pagamentos nem cadastros reais.
+
+## A proposta
+
+- Roupas e ecobags feitas com **sobras de tecido** que iriam para o lixo.
+- **Preço justo**: matéria-prima reaproveitada custa menos.
+- **Inclusiva**: modelagens unissex e grade ampliada (PP ao G4).
+
+## O que tem no site
+
+- Banner com vídeo da Coleção Cacau (toca só quando aparece na tela; respeita quem pediu menos movimento ou economia de dados).
+- Coleção com 4 peças: Ecobag Patchwork Raiz, Ecobag Essência Cru e Camiseta Coroa Cacau (feminina e unissex).
+- Sacola de demonstração com **Combo Essência** (ecobag + camiseta = 10% de desconto) e barra de frete grátis.
+- Seção "Nossa essência" e lista de espera do próximo lançamento (demonstração, nenhum dado é enviado).
+
+## Leve para internet lenta
+
+Fotos em WebP (16 a 73 KB cada) e vídeo de 15 s comprimido (~465 KB). HTML, CSS e JavaScript puros, sem bibliotecas externas.
 
 ## Como abrir
 
-Abra `index.html` no navegador. Não é necessário instalar dependências ou executar um servidor. Para publicar com GitHub Pages, selecione a branch principal (`main`) e a pasta raiz (`/root`) em Settings → Pages.
+Abra `index.html` no navegador ou acesse https://tjwj113.github.io/passo-leve/ (GitHub Pages, branch `main`, pasta raiz).
 
-## Funcionalidades
-
-- Layout responsivo e catálogo com oito produtos ilustrativos.
-- Busca, filtros por categoria e preço, favoritos e sacola demonstrativa.
-- Banner rotativo com controles e fotografias de produtos armazenadas localmente.
-- Persistência de favoritos e sacola no armazenamento local do navegador.
-
-## Tecnologias
-
-HTML, CSS e JavaScript, sem dependências externas. As imagens e os dados são locais. A integração experimental com uma loja real presente no arquivo de origem foi retirada desta edição escolar.
-
-## Endereço do site
-
-https://tjwj113.github.io/passo-leve/ (após a publicação pelo GitHub Pages).
-
-## Créditos das imagens
-
-As oito ilustrações de calçados foram substituídas por fotografias de catálogos públicos, armazenadas no repositório em WebP (600×600 px, cerca de 10 KB cada) para carregar rápido mesmo em internet lenta. As páginas selecionadas da Mobile Stock retornaram 404, por isso foram usadas referências fotográficas equivalentes de outros catálogos. Consulte [as fontes das fotos](assets/CREDITOS.md). Os nomes e preços continuam fictícios.
+Preços e nomes de produtos são ilustrativos.

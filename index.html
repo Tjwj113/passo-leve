@@ -3,179 +3,141 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#163de0" />
-    <meta name="description" content="Loja fictícia de calçados para um projeto escolar: catálogo, filtros, favoritos e sacola demonstrativa." />
+    <meta name="theme-color" content="#3b2418" />
+    <meta name="description" content="Montier — Vista sua essência. Roupas e ecobags feitas com sobras de tecido: preço justo, estilo de verdade e para todos os corpos. Projeto escolar." />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Passo Leve — Sua próxima venda começa aqui | Conceito</title>
+    <title>Montier — Vista sua essência</title>
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./src/styles.css" />
-    <script src="./src/data.js" defer></script>
-    <script src="./src/featured-catalog.js" defer></script>
     <script src="./src/app.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <div class="topbar">
-      <div class="container topbar-inner">
-        <span><span class="sparkle">✦</span> Atacado sortido, do seu jeito</span>
-        <span class="topbar-middle">Mix livre • Mais opções para revender</span>
-        <a href="#como-funciona">Conheça a coleção <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
 
-    <header class="header" id="inicio">
+    <div class="topbar">Frete grátis acima de R$ 99 <span aria-hidden="true">·</span> Cada peça salva retalhos do lixo</div>
+
+    <header class="header">
       <div class="container header-inner">
-        <a class="logo" href="#inicio" aria-label="Passo Leve — voltar ao início">
-          <span class="logo-symbol" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span class="logo-words">passo<span>leve</span><small>CALÇADOS E ESTILO</small></span>
+        <a class="logo" href="#inicio" aria-label="Montier — início">
+          <svg class="crown" viewBox="0 0 64 40" aria-hidden="true"><path d="M8 30 4 6l14 11L32 0l14 17L60 6l-4 24Z"/><rect x="8" y="33" width="48" height="5" rx="2"/></svg>
+          <span>MONTIER</span>
         </a>
-        <form class="search search-desktop" id="search-desktop" role="search">
-          <label for="search-field" class="sr-only">Buscar calçados no catálogo ilustrativo</label>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-          <input id="search-field" type="search" placeholder="O que você procura hoje? Tênis, sandália, infantil..." autocomplete="off" />
-          <button type="submit" class="search-submit" aria-label="Buscar no catálogo ilustrativo">Buscar</button>
-        </form>
-        <div class="header-actions">
-          <a class="header-link account" href="#como-funciona" aria-label="Sobre o projeto escolar">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
-            <span>Sobre</span>
-          </a>
-          <button type="button" class="icon-button favorites-button" aria-label="Ver produtos favoritos" id="favorites-button">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 5.8a5.1 5.1 0 0 0-7.2 0L12 7.1l-1.3-1.3a5.1 5.1 0 0 0-7.2 7.2L12 21l8.5-8a5.1 5.1 0 0 0 0-7.2Z"/></svg>
-            <span class="counter counter-hidden" id="favorites-count">0</span>
-          </button>
-          <button type="button" class="icon-button cart-button" aria-label="Abrir sacola demonstrativa" id="cart-button">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
-            <span class="counter" id="cart-count">0</span>
-          </button>
-          <button type="button" class="icon-button mobile-menu-button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu" id="mobile-menu-button">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          </button>
-        </div>
+        <nav class="nav" aria-label="Navegação principal">
+          <a href="#colecao">Coleção</a>
+          <a href="#essencia">Nossa essência</a>
+          <a href="#lista">Próximo drop</a>
+        </nav>
+        <button type="button" class="bag-button" id="bag-button" aria-label="Abrir sacola">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+          <span class="bag-count" id="bag-count">0</span>
+        </button>
       </div>
-      <div class="container mobile-search-wrap">
-        <form class="search search-mobile" id="search-mobile" role="search">
-          <label for="search-mobile-field" class="sr-only">Buscar calçados</label>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-          <input id="search-mobile-field" type="search" placeholder="Encontre tênis, sandálias, infantil..." />
-          <button type="submit" aria-label="Buscar">↗</button>
-        </form>
-      </div>
-      <nav class="nav container" aria-label="Navegação principal">
-        <a href="#colecao" class="nav-highlight">Novidades <span class="tiny-star">✦</span></a>
-        <a href="#colecao" data-category-link="Feminino">Feminino</a>
-        <a href="#colecao" data-category-link="Masculino">Masculino</a>
-        <a href="#colecao" data-category-link="Infantil">Infantil</a>
-        <a href="#colecao" data-category-link="Tênis">Tênis</a>
-        <a href="#colecao" class="nav-sale">Ofertas</a>
-        <a href="#como-funciona">Como funciona</a>
-        <a href="#colecao" class="nav-last">Catálogo de calçados <span aria-hidden="true">↗</span></a>
-      </nav>
-      <nav id="mobile-menu" class="mobile-menu" aria-label="Navegação mobile" hidden>
-        <a href="#colecao">Novidades</a>
-        <a href="#colecao" data-category-link="Feminino">Feminino</a>
-        <a href="#colecao" data-category-link="Masculino">Masculino</a>
-        <a href="#colecao" data-category-link="Infantil">Infantil</a>
-        <a href="#colecao" data-category-link="Tênis">Tênis</a>
-        <a href="#como-funciona">Como funciona</a>
-        <a href="#colecao">Abrir catálogo ↗</a>
-      </nav>
     </header>
 
     <main id="conteudo">
-      <section class="hero" id="destaque" aria-labelledby="hero-title">
-        <div class="container hero-layout">
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <div class="container hero-grid">
           <div class="hero-copy">
-            <h1 id="hero-title">Sua próxima <em>venda</em> começa aqui<span class="hero-period">.</span></h1>
-            <p>Mais variedade para sua vitrine, liberdade para montar seu mix e oportunidades para fazer seu negócio acontecer.</p>
-            <div class="hero-buttons">
-              <a href="#colecao" class="btn btn-primary">Explorar coleção <span aria-hidden="true">↗</span></a>
-              <a href="#como-funciona" class="btn btn-outline">Conheça as vantagens <span aria-hidden="true">→</span></a>
+            <span class="eyebrow">Moda consciente · Feita de retalhos</span>
+            <h1 id="hero-title">Vista sua <em>essência.</em></h1>
+            <p>Roupas e ecobags feitas com sobras de tecido que iriam para o lixo. Preço justo, acabamento caprichado e um estilo que é <strong>só seu</strong>.</p>
+            <div class="hero-actions">
+              <a href="#colecao" class="btn btn-dark">Quero a minha</a>
+              <a href="#essencia" class="btn btn-ghost">Por que Montier?</a>
             </div>
-            <div class="hero-note"><span class="hero-avatars" aria-hidden="true"><b>✦</b><b>♥</b><b>↗</b></span><span>Um jeito mais livre de escolher o que vender.</span></div>
+            <ul class="hero-proof">
+              <li><b aria-hidden="true">♻</b> Tecido reaproveitado</li>
+              <li><b aria-hidden="true">✦</b> Peças únicas</li>
+              <li><b aria-hidden="true">♡</b> Para todos os corpos</li>
+            </ul>
           </div>
-          <div class="hero-stage">
-            <div class="hero-photo-frame" id="hero-frame">
-              <div class="hero-loading" id="hero-loading"><span id="hero-loading-text">Vitrine ilustrativa</span></div>
-              <div class="hero-placeholder" aria-hidden="true"><span id="hero-monogram">PL</span></div>
-              <img class="hero-shoe" alt="" fetchpriority="high" hidden />
-            </div>
-            <div class="hero-sticker" aria-label="Atacado sortido, sem grade fechada"><span>mix</span><strong>livre</strong><small>ATACADO SORTIDO</small></div>
-            <div class="hero-product-bar">
-              <div class="hero-glass" aria-live="off"><strong id="hero-product-name">Tênis Soft Classic</strong><span id="hero-product-meta">Vitrine ilustrativa</span></div>
-              <div class="hero-controls" aria-label="Navegar pelos produtos em destaque">
-                <button type="button" id="hero-prev" aria-label="Produto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
-                <span id="hero-counter">01 / 05</span>
-                <button type="button" id="hero-next" aria-label="Próximo produto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
-                <button type="button" id="hero-pause" aria-label="Pausar troca automática" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
-              </div>
-            </div>
+          <div class="hero-media">
+            <video id="hero-video" class="hero-video" muted loop playsinline preload="metadata" poster="./assets/montier-video-capa.webp" aria-label="Vídeo: casal vestindo as camisetas Montier cor cacau">
+              <source src="./assets/montier-video.mp4" type="video/mp4" />
+            </video>
+            <button type="button" class="video-toggle" id="video-toggle" aria-label="Tocar vídeo" aria-pressed="true">▶</button>
+            <span class="hero-tag">Coleção Cacau</span>
           </div>
-        </div>
-        <div class="hero-ticker" aria-label="Destaques"><div class="ticker-content"><span>ESCOLHA DIFERENTES MODELOS</span><i>✳</i><span>MONTE SEU MIX</span><i>✳</i><span>VENDA DO SEU JEITO</span><i>✳</i><span>EXPLORE A COLEÇÃO</span><i>✳</i><span>ESCOLHA DIFERENTES MODELOS</span><i>✳</i><span>MONTE SEU MIX</span></div></div>
-      </section>
-
-      <section class="benefit-bar" aria-label="Vantagens da Passo Leve">
-        <div class="container benefit-bar-grid">
-          <div class="micro-benefit"><div class="micro-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M5 7v12h14V7M8 7V4h8v3M12 9v8M8 13h8"/></svg></div><div><strong>Atacado sortido</strong><small>Misture modelos sem grade fechada</small></div></div>
-          <div class="micro-benefit"><div class="micro-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 7M4 4v6h6M12 7v5l4 2"/></svg></div><div><strong>Trocas em até 90 dias*</strong><small>Mais flexibilidade para sua revenda</small></div></div>
-          <div class="micro-benefit"><div class="micro-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M9 15h6"/></svg></div><div><strong>Sua loja digital</strong><small>Uma vitrine online para vender mais</small></div></div>
         </div>
       </section>
 
-      <section class="section categories-section" id="categorias" aria-labelledby="categories-title">
+      <section class="eco-strip" aria-label="Compromisso ecológico">
+        <div class="container eco-grid">
+          <p><strong>A indústria da moda descarta toneladas de retalhos todos os dias.</strong> A gente transforma essas sobras em peças que você vai querer usar sempre.</p>
+          <span class="eco-badge">Retalho que vira <em>essência</em></span>
+        </div>
+      </section>
+
+      <section class="section" id="colecao" aria-labelledby="colecao-title">
         <div class="container">
-          <div class="section-heading categories-heading">
-            <div><span class="overline">EXPLORE POR ESTILO</span><h2 id="categories-title">A próxima tendência<br /><em>está por aqui.</em></h2></div>
-            <a href="#colecao" class="text-link">Ver toda a coleção <span>↗</span></a>
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Coleção Cacau</span>
+              <h2 id="colecao-title">Escolha a sua antes que acabe.</h2>
+            </div>
+            <p class="section-note">Feitas em pequenos lotes com o tecido que sobrou. Quando o retalho acaba, a peça não volta igual.</p>
           </div>
-          <div class="category-grid">
-            <button class="category-card cat-one category-live-photo" type="button" data-category="Tênis" aria-label="Ver produtos da categoria tênis"><span class="category-counter">01 / ESPORTIVOS</span><img src="./assets/tenis-azul.webp" alt="Foto de tênis masculino azul-marinho" loading="lazy"/><span class="category-bottom"><span><strong>Tênis</strong><small>Do casual ao esportivo</small></span><span class="category-arrow">↗</span></span></button>
-            <button class="category-card cat-two category-live-photo" type="button" data-category="Feminino" aria-label="Ver produtos da categoria feminino"><span class="category-counter">02 / FEMININO</span><img src="./assets/sandalia-lilas.webp" alt="Foto de sandália feminina lilás" loading="lazy"/><span class="category-bottom"><span><strong>Feminino</strong><small>Estilo em cada detalhe</small></span><span class="category-arrow">↗</span></span></button>
-            <button class="category-card cat-three category-live-photo" type="button" data-category="Masculino" aria-label="Ver produtos da categoria masculino"><span class="category-counter">03 / MASCULINO</span><img src="./assets/mocassim-caramelo.webp" alt="Foto de mocassim masculino de couro" loading="lazy"/><span class="category-bottom"><span><strong>Masculino</strong><small>Essenciais para todo dia</small></span><span class="category-arrow">↗</span></span></button>
-            <button class="category-card cat-four category-live-photo" type="button" data-category="Infantil" aria-label="Ver produtos da categoria infantil"><span class="category-counter">04 / INFANTIL</span><img src="./assets/tenis-rosa.webp" alt="Foto de tênis colorido" loading="lazy"/><span class="category-bottom"><span><strong>Infantil</strong><small>Pequenos grandes estilos</small></span><span class="category-arrow">↗</span></span></button>
+          <div class="product-grid" id="product-grid"></div>
+          <p class="disclaimer">Preços ilustrativos. Projeto escolar: nenhuma venda ou pagamento é realizado.</p>
+        </div>
+      </section>
+
+      <section class="essence" id="essencia" aria-labelledby="essencia-title">
+        <div class="container essence-grid">
+          <img class="essence-photo" src="./assets/dupla-montier.webp" alt="Mulher e homem sorrindo, vestindo a mesma camiseta Montier cor cacau com calça clara" loading="lazy" width="640" height="1013" />
+          <div>
+            <span class="eyebrow light">Nossa essência</span>
+            <h2 id="essencia-title">Feita para todo mundo. Feita para durar.</h2>
+            <div class="reasons">
+              <article><span>01</span><h3>Ecológica de verdade</h3><p>Cada peça nasce de sobras de tecido. Menos lixo, menos água e menos tecido novo produzido.</p></article>
+              <article><span>02</span><h3>Preço justo</h3><p>Matéria-prima reaproveitada custa menos, e essa economia chega até você. Qualidade boa sem pesar no bolso.</p></article>
+              <article><span>03</span><h3>Inclusiva</h3><p>Modelagens unissex e grade ampliada, do PP ao G4. A coroa é de todo mundo que veste a própria essência.</p></article>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="story-section" aria-labelledby="story-title">
-        <div class="container story-layout">
-          <div class="story-visual story-live-photo"><span class="story-bg-word" aria-hidden="true">MIX</span><img src="./assets/tenis-verde.webp" alt="Foto de tênis verde representando a variedade do catálogo" loading="lazy"/><span class="story-orbit">SEU MIX. SUAS REGRAS. ✦</span></div>
-          <div class="story-copy"><span class="overline">SEU NEGÓCIO, DO SEU JEITO</span><h2 id="story-title">Não precisa ser tudo igual para dar <em>certo.</em></h2><p>Esqueça a obrigação de levar uma grade inteira do mesmo modelo. Aqui, a proposta é simples: mais liberdade para escolher o que faz sentido para os seus clientes.</p><div class="story-points"><div><span class="story-check">✓</span>Escolha diferentes estilos</div><div><span class="story-check">✓</span>Crie um catálogo com a sua cara</div><div><span class="story-check">✓</span>Descubra novidades para revender</div></div><a href="#colecao" class="text-link story-link">Conhecer o catálogo <span>↗</span></a></div>
+      <section class="section waitlist" id="lista" aria-labelledby="lista-title">
+        <div class="container waitlist-inner">
+          <svg class="crown big" viewBox="0 0 64 40" aria-hidden="true"><path d="M8 30 4 6l14 11L32 0l14 17L60 6l-4 24Z"/><rect x="8" y="33" width="48" height="5" rx="2"/></svg>
+          <h2 id="lista-title">O próximo drop já está sendo costurado.</h2>
+          <p>Novos retalhos, novas combinações, peças que não se repetem. Entre na lista e saiba primeiro.</p>
+          <form class="waitlist-form" id="waitlist-form">
+            <label for="waitlist-name" class="sr-only">Seu primeiro nome</label>
+            <input id="waitlist-name" type="text" placeholder="Seu primeiro nome" autocomplete="off" required />
+            <button type="submit" class="btn btn-dark">Quero entrar na lista</button>
+          </form>
+          <small>Demonstração escolar: nenhum dado é enviado ou salvo.</small>
         </div>
       </section>
-
-      <section class="section products-section" id="colecao" aria-labelledby="products-title">
-        <div class="container">
-          <div class="section-heading products-heading"><div><span class="overline">ESCOLHAS PARA SUA VITRINE</span><h2 id="products-title">Produtos que <em>inspiram.</em></h2><p><span id="products-intro">Uma amostra visual de como o catálogo pode ganhar protagonismo.</span></p></div><a class="text-link desktop-text-link" href="#colecao">Explorar coleção <span>↗</span></a></div>
-          <div class="product-controls"><div class="filters" id="product-filters" role="group" aria-label="Filtrar os produtos da vitrine"><button class="filter active" type="button" data-filter="Todos" aria-pressed="true">Todos</button><button class="filter" type="button" data-filter="Tênis" aria-pressed="false">Tênis</button><button class="filter" type="button" data-filter="Feminino" aria-pressed="false">Feminino</button><button class="filter" type="button" data-filter="Masculino" aria-pressed="false">Masculino</button><button class="filter" type="button" data-filter="Infantil" aria-pressed="false">Infantil</button></div><span id="results-count" class="results-count" aria-live="polite">8 itens ilustrativos</span></div>
-          <div class="price-filters" id="price-filters" role="group" aria-label="Filtrar por faixa de preço ilustrativa"><span class="price-label">Preço:</span><button class="price-chip active" type="button" data-price="all" aria-pressed="true">Todos</button><button class="price-chip" type="button" data-price="upto60" aria-pressed="false">Até R$ 60</button><button class="price-chip" type="button" data-price="upto90" aria-pressed="false">Até R$ 90</button><button class="price-chip" type="button" data-price="above90" aria-pressed="false">Acima de R$ 90</button><span class="price-note">Valores ilustrativos</span></div>
-          <div class="popular-searches" id="popular-searches" aria-label="Buscas populares da vitrine"><span class="popular-label">Buscas populares:</span><button type="button" data-search="tênis">tênis</button><button type="button" data-search="sandália">sandália</button><button type="button" data-search="infantil">infantil</button><button type="button" data-search="mocassim">mocassim</button><button type="button" data-search="masculino">masculino</button></div>
-          <div class="catalog-state"><span class="catalog-dot" id="catalog-dot"></span><span id="catalog-status" role="status" aria-live="polite">Vitrine demonstrativa • sem conexão externa</span><button type="button" id="catalog-update" class="catalog-update" hidden>Consultar catálogo ↻</button></div>
-          <div class="product-grid" id="product-grid" aria-live="polite"></div>
-          <div class="empty-products" id="empty-products" hidden><h3 id="empty-title">Nenhum resultado por aqui.</h3><p id="empty-text">Experimente outro termo ou volte a ver todos os produtos.</p><div class="empty-actions"><button type="button" class="btn btn-primary" id="clear-filters">Ver todos ↗</button></div></div>
-          <p class="disclaimer" id="catalog-disclaimer"><span aria-hidden="true">ⓘ</span> Produtos, nomes e preços desta vitrine são <strong>ilustrativos</strong>. Este é um projeto escolar; não há vendas reais.</p>
-          <div class="centered-link"><a href="#colecao" class="btn btn-outline">Ver coleção <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </section>
-
-      <section class="how-section" id="como-funciona" aria-labelledby="how-title">
-        <div class="container how-layout"><div class="how-intro"><span class="overline">MAIS DO QUE ESCOLHER CALÇADOS</span><h2 id="how-title">A parceria que faz o seu negócio <em>andar.</em></h2><p>O valor da Passo Leve vai além da variedade. Conheça os diferenciais da nossa proposta de loja fictícia.</p><a href="#como-funciona" class="btn btn-light">Começar a revender <span>↗</span></a></div><div class="how-cards"><article><span class="how-index">01 /</span><div class="how-icon">✦</div><h3>Liberdade para escolher</h3><p>Monte seu estoque com variedade de modelos em vez de depender de grades iguais.</p></article><article><span class="how-index">02 /</span><div class="how-icon">↺</div><h3>Mais tranquilidade para testar</h3><p>Explore diferentes estilos e simule suas escolhas antes de montar uma vitrine.</p></article><article><span class="how-index">03 /</span><div class="how-icon">▦</div><h3>Um espaço para vender online</h3><p>Crie sua própria loja digital com produtos disponíveis no catálogo da Passo Leve.</p></article></div></div>
-        <div class="container terms-note">* Projeto escolar demonstrativo, sem operações comerciais reais.</div>
-      </section>
-
-      <section class="last-cta"><div class="container last-cta-inner"><div><span class="overline">PRONTA PARA DAR O PRÓXIMO PASSO?</span><h2>Seu próximo sucesso<br />pode estar a um <em>clique.</em></h2><p>Explore a seleção da Passo Leve e descubra possibilidades para a sua vitrine.</p></div><a href="#como-funciona" class="btn btn-primary cta-button">Quero começar <span aria-hidden="true">↗</span></a><span class="cta-decoration" aria-hidden="true">✳</span></div></section>
     </main>
 
-    <footer class="footer"><div class="container footer-main"><div class="footer-brand"><a class="logo logo-footer" href="#inicio" aria-label="Passo Leve — início"><span class="logo-symbol" aria-hidden="true"><span></span><span></span><span></span></span><span class="logo-words">passo<span>leve</span><small>CALÇADOS E ESTILO</small></span></a><p>Mais possibilidades para escolher. Mais liberdade para revender.</p><p class="footer-concept">Loja fictícia desenvolvida para fins escolares.</p></div><div class="footer-col"><strong>Explore</strong><a href="#categorias">Categorias</a><a href="#colecao">Coleção</a><a href="#como-funciona">Vantagens</a></div><div class="footer-col"><strong>Passo Leve</strong><a href="#colecao">Coleção ↗</a><a href="#como-funciona">Sobre a loja ↗</a><a href="#categorias">Ver categorias ↗</a></div><div class="footer-col"><strong>Informações</strong><span>Catálogo ilustrativo</span><span>Sem pagamentos reais</span><span>Sem cadastro de clientes</span></div><div class="footer-col"><strong>Sobre esta página</strong><span>Projeto escolar de e-commerce.</span><span>Vitrine com 8 itens ilustrativos.</span><span>Preços exclusivamente ilustrativos.</span></div></div><div class="container footer-bottom"><span>© 2026 Passo Leve — projeto escolar demonstrativo.</span><span>Projeto demonstrativo • Página inicial</span><a href="#inicio">Voltar ao topo ↑</a></div></footer>
+    <footer class="footer">
+      <div class="container footer-inner">
+        <a class="logo" href="#inicio" aria-label="Montier — voltar ao início">
+          <svg class="crown" viewBox="0 0 64 40" aria-hidden="true"><path d="M8 30 4 6l14 11L32 0l14 17L60 6l-4 24Z"/><rect x="8" y="33" width="48" height="5" rx="2"/></svg>
+          <span>MONTIER</span>
+        </a>
+        <p>Vista sua essência. © 2026 Montier, marca fictícia criada para um trabalho escolar.</p>
+        <a href="#inicio">Voltar ao topo ↑</a>
+      </div>
+    </footer>
 
-    <div class="overlay" id="drawer-overlay" hidden></div>
-    <aside class="drawer" id="side-drawer" aria-label="Sacola demonstrativa" aria-modal="true" role="dialog" hidden>
-      <div class="drawer-top"><div><span class="overline">PASSO LEVE / CONCEITO</span><h2 id="drawer-title">Sua sacola</h2></div><button type="button" class="close-drawer" id="close-drawer" aria-label="Fechar sacola">×</button></div>
-      <p class="drawer-intro" id="drawer-intro">Carrinho ilustrativo para simular uma compra na Passo Leve.</p>
-      <div id="drawer-items" class="drawer-items"></div>
-      <div class="drawer-bottom"><div class="drawer-total"><span>Total ilustrativo</span><strong id="drawer-total">R$ 0,00</strong></div><a href="#colecao" class="btn btn-primary drawer-visit">Continuar explorando ↗</a><small>Nenhum pedido ou pagamento será realizado.</small></div>
+    <div class="overlay" id="overlay" hidden></div>
+    <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+      <div class="drawer-top">
+        <h2 id="drawer-title">Sua sacola</h2>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Fechar sacola">×</button>
+      </div>
+      <div class="drawer-items" id="drawer-items"></div>
+      <div class="drawer-bottom">
+        <div class="drawer-ship" id="drawer-ship"></div>
+        <p class="drawer-eco" id="drawer-eco"></p>
+        <div class="drawer-total"><span>Total</span><strong id="drawer-total">R$ 0,00</strong></div>
+        <a href="#colecao" class="btn btn-dark" id="drawer-continue">Continuar escolhendo</a>
+        <small>Sacola de demonstração. Nenhum pedido é feito.</small>
+      </div>
     </aside>
-    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>

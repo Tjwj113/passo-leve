@@ -1,313 +1,167 @@
 (() => {
   'use strict';
-  const products = [...(window.PASSO_LEVE_PRODUCTS || [])];
-  const $ = (selector) => document.querySelector(selector);
-  const grid = $('#product-grid');
-  const filters = Array.from(document.querySelectorAll('.filter'));
-  const asset = (filename) => `./assets/${filename}`;
-  const escapeText = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
-  const money = (value) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
-  const state = { category: 'Todos', term: '', price: 'all', onlyFavorites: false, favorites: new Set(), cart: [] };
 
-  function loadPersisted() {
-    try {
-      const raw = localStorage.getItem('passo-leve-v1');
-      if (!raw) return;
-      const saved = JSON.parse(raw);
-      if (Array.isArray(saved.favorites)) state.favorites = new Set(saved.favorites.filter(Number.isSafeInteger));
-      if (Array.isArray(saved.cart)) state.cart = saved.cart.filter(Number.isSafeInteger).slice(0, 99);
-    } catch { /* armazenamento indisponível: mantém sessão em memória */ }
-  }
-  function persist() {
-    try {
-      localStorage.setItem('passo-leve-v1', JSON.stringify({ favorites: [...state.favorites], cart: state.cart }));
-    } catch { /* modo privado ou file:// restrito: ignora */ }
-  }
+  /* Coleção ilustrativa: nomes e preços fictícios para o trabalho escolar. */
+  const products = [
+    { id: 1, type: 'ecobag', name: 'Ecobag Patchwork Raiz', note: 'Retalhos de linho, xadrez e veludo cotelê', price: 59.9, image: 'ecobag-patchwork.webp', badge: 'Peça única', alt: 'Ecobag de patchwork em tons de marrom e bege com coroa bordada, pendurada numa escada de madeira' },
+    { id: 2, type: 'ecobag', name: 'Ecobag Essência Cru', note: 'Lona crua reaproveitada', price: 39.9, image: 'ecobag-cru.webp', badge: 'Mais vendida', alt: 'Ecobag de lona cor cru com a coroa Montier estampada em marrom' },
+    { id: 3, type: 'camiseta', name: 'Camiseta Coroa Cacau', note: 'Modelagem feminina · PP ao G4', price: 69.9, image: 'camiseta-coroa-feminina.webp', badge: 'Lote limitado', alt: 'Mulher vestindo camiseta marrom cacau com coroa bordada no peito' },
+    { id: 4, type: 'camiseta', name: 'Camiseta Coroa Cacau', note: 'Modelagem unissex · PP ao G4', price: 69.9, image: 'camiseta-coroa-masculina.webp', badge: 'Lote limitado', alt: 'Homem vestindo camiseta marrom cacau com coroa bordada no peito' },
+  ];
+  const COMBO_OFF = 0.1;
+  const FREE_SHIPPING = 99;
+  const $ = (s) => document.querySelector(s);
+  const money = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const byId = (id) => products.find((p) => p.id === id);
+  let bag = [];
   let toastTimer;
-  let lastFocusedElement;
+  let lastFocus;
 
-  function getFiltered() {
-    return products.filter((product) => {
-      const matchesCategory = window.PASSO_LEVE_MATCHES_CATEGORY
-        ? window.PASSO_LEVE_MATCHES_CATEGORY(product, state.category)
-        : (state.category === 'Todos' || [product.category, product.group].includes(state.category));
-      const matchesText = `${product.title} ${product.category} ${product.group}`.toLocaleLowerCase('pt-BR').includes(state.term.toLocaleLowerCase('pt-BR'));
-      const matchesPrice = state.price === 'all' ? true
-        : state.price === 'upto60' ? product.price <= 60
-        : state.price === 'upto90' ? product.price <= 90
-        : state.price === 'above90' ? product.price > 90
-        : true;
-      return matchesCategory && matchesText && matchesPrice && (!state.onlyFavorites || state.favorites.has(product.id));
-    });
-  }
-
-  function iconHeart() {
-    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 5.8a5.1 5.1 0 0 0-7.2 0L12 7.1l-1.3-1.3a5.1 5.1 0 0 0-7.2 7.2L12 21l8.5-8a5.1 5.1 0 0 0 0-7.2Z"/></svg>';
-  }
-
-  function productCard(product) {
-    const favorite = state.favorites.has(product.id);
-    const name = escapeText(product.title);
-    const group = escapeText(product.group);
-    const label = escapeText(product.label);
-    const visual = `<img src="${escapeText(asset(product.image))}" alt="Foto de ${name}" loading="lazy" />`;
-    return `<article class="product-card">
-      <div class="product-image-wrap tone-${escapeText(product.tone)}">
-        ${label ? `<span class="product-badge">${label}</span>` : ''}
-        <button type="button" class="product-favorite ${favorite ? 'is-favorite' : ''}" data-favorite="${product.id}" aria-label="${favorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}: ${name}" aria-pressed="${favorite}">${iconHeart()}</button>
-        ${visual}
-        <button type="button" class="product-quick" data-add="${product.id}">Adicionar à sacola +</button>
-      </div>
-      <div class="product-details"><span class="product-group">${group}</span><h3 class="product-name">${name}</h3><div class="product-price">${money(product.price)} <small>preço ilustrativo</small></div></div>
-    </article>`;
-  }
+  try {
+    const saved = JSON.parse(localStorage.getItem('montier-sacola') || '[]');
+    if (Array.isArray(saved)) bag = saved.filter((id) => byId(id)).slice(0, 50);
+  } catch { /* sem armazenamento: sacola só nesta visita */ }
+  const persist = () => { try { localStorage.setItem('montier-sacola', JSON.stringify(bag)); } catch { /* ignora */ } };
 
   function renderProducts() {
-    const shown = getFiltered();
-    grid.innerHTML = shown.map(productCard).join('');
-    $('#results-count').textContent = `${shown.length} ${shown.length === 1 ? 'produto' : 'produtos'} ilustrativos`;
-    const emptyBox = $('#empty-products');
-    emptyBox.hidden = shown.length > 0;
-    grid.hidden = shown.length === 0;
-    const emptyTitle = $('#empty-title');
-    const emptyText = $('#empty-text');
-    if (shown.length === 0 && emptyTitle && emptyText) {
-      if (state.onlyFavorites && state.favorites.size === 0) {
-        emptyTitle.textContent = 'Você ainda não favoritou nada.';
-        emptyText.textContent = 'Toque no coração de um produto para guardá-lo aqui. Fica salvo neste navegador.';
-      } else if (state.term) {
-        emptyTitle.textContent = `Nada ilustrativo para “${state.term}”.`;
-        emptyText.textContent = 'Experimente outro termo ou veja os oito itens do catálogo.';
-      } else {
-        emptyTitle.textContent = 'Nenhum resultado por aqui.';
-        emptyText.textContent = 'Experimente outro termo ou volte a ver todos os produtos.';
-      }
+    $('#product-grid').innerHTML = products.map((p) => `
+      <article class="product">
+        <div class="product-photo">
+          <img src="./assets/${p.image}" alt="${p.alt}" loading="lazy" width="800" height="875" />
+          <span class="product-badge">${p.badge}</span>
+        </div>
+        <div class="product-info">
+          <h3>${p.name}</h3>
+          <p>${p.note}</p>
+          <div class="product-buy">
+            <strong>${money(p.price)}</strong>
+            <button type="button" class="btn btn-dark btn-small" data-add="${p.id}">Adicionar</button>
+          </div>
+        </div>
+      </article>`).join('');
+  }
+
+  function totals() {
+    const sum = bag.reduce((t, id) => t + byId(id).price, 0);
+    const hasBag = bag.some((id) => byId(id).type === 'ecobag');
+    const hasShirt = bag.some((id) => byId(id).type === 'camiseta');
+    const discount = hasBag && hasShirt ? sum * COMBO_OFF : 0;
+    return { sum, discount, total: sum - discount, hasBag, hasShirt };
+  }
+
+  function renderBag() {
+    $('#bag-count').textContent = String(bag.length);
+    const root = $('#drawer-items');
+    const { discount, total, hasBag, hasShirt } = totals();
+    if (!bag.length) {
+      root.innerHTML = '<p class="drawer-empty">Sua sacola está vazia. Que tal começar pela ecobag que é peça única?</p>';
+    } else {
+      root.innerHTML = bag.map((id, i) => {
+        const p = byId(id);
+        return `<div class="drawer-item"><img src="./assets/${p.image}" alt="" width="64" height="70" /><div><b>${p.name}</b><small>${p.note}</small><span>${money(p.price)}</span></div><button type="button" data-remove="${i}" aria-label="Remover ${p.name} da sacola">×</button></div>`;
+      }).join('') + (discount ? `<div class="drawer-combo">Combo Essência aplicado: −${money(discount)}</div>` : '');
     }
-    filters.forEach((button) => {
-      const active = button.dataset.filter === state.category && !state.onlyFavorites;
-      button.classList.toggle('active', active);
-      button.setAttribute('aria-pressed', String(active));
-    });
-    document.querySelectorAll('#price-filters .price-chip').forEach((button) => {
-      const active = button.dataset.price === state.price && !state.onlyFavorites;
-      button.classList.toggle('active', active);
-      button.setAttribute('aria-pressed', String(active));
-    });
-  }
-
-  function syncHashToCollection(replace = true) {
-    try {
-      if (replace) history.replaceState(null, '', '#colecao');
-      else location.hash = '#colecao';
-    } catch { /* file:// ou sandbox: ignora */ }
-  }
-
-  function setCategory(category) {
-    state.category = category;
-    state.onlyFavorites = false;
-    state.term = '';
-    const desktop = $('#search-field');
-    const mobile = $('#search-mobile-field');
-    if (desktop) desktop.value = '';
-    if (mobile) mobile.value = '';
-    renderProducts();
-    syncHashToCollection(true);
-  }
-
-  function showToast(message) {
-    const toast = $('#toast');
-    toast.textContent = message;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
-  }
-
-  function updateCounters() {
-    $('#cart-count').textContent = String(state.cart.length);
-    const count = $('#favorites-count');
-    count.textContent = String(state.favorites.size);
-    count.classList.toggle('counter-hidden', state.favorites.size === 0);
+    // Sugestão para "sempre querer mais": completa o combo ecobag + camiseta.
+    let tip = '';
+    if (bag.length && hasBag && !hasShirt) tip = 'Leve uma camiseta junto e ganhe 10% no Combo Essência.';
+    else if (bag.length && hasShirt && !hasBag) tip = 'Leve uma ecobag junto e ganhe 10% no Combo Essência.';
+    else if (bag.length) tip = `Com esta sacola você tira ${bag.length} ${bag.length === 1 ? 'peça' : 'peças'} de retalho do lixo. ♻`;
+    $('#drawer-eco').textContent = tip;
+    const ship = $('#drawer-ship');
+    if (!bag.length) ship.innerHTML = '';
+    else if (total >= FREE_SHIPPING) ship.innerHTML = '<b>Frete grátis garantido!</b><div class="ship-bar"><i style="width:100%"></i></div>';
+    else ship.innerHTML = `Faltam <b>${money(FREE_SHIPPING - total)}</b> para o frete grátis.<div class="ship-bar"><i style="width:${Math.round(total / FREE_SHIPPING * 100)}%"></i></div>`;
+    $('#drawer-total').textContent = money(total);
     persist();
   }
 
-  function addToCart(id) {
-    const product = products.find((item) => item.id === id);
-    if (!product) return;
-    state.cart.push(id);
-    updateCounters();
-    showToast(`${product.title} adicionado à sacola de teste`);
-    if (!$('#side-drawer').hidden) renderDrawer();
-  }
-
-  function renderDrawer() {
-    const root = $('#drawer-items');
-    const total = state.cart.reduce((sum, id) => sum + (products.find((p) => p.id === id)?.price || 0), 0);
-    $('#drawer-total').textContent = money(total);
-    if (!state.cart.length) {
-      root.innerHTML = '<div class="drawer-empty"><div class="drawer-empty-icon">♡</div><b>Sua sacola está vazia.</b>Explore a coleção e teste a experiência de adicionar produtos.</div>';
-      return;
-    }
-    root.innerHTML = state.cart.map((id, index) => {
-      const product = products.find((p) => p.id === id);
-      if (!product) return '';
-      const thumb = `<img src="${escapeText(asset(product.image))}" alt="Foto de ${escapeText(product.title)}" loading="lazy" />`;
-      return `<div class="drawer-item">${thumb}<div class="drawer-item-details"><b>${escapeText(product.title)}</b><small>Produto de demonstração</small><span>${money(product.price)}</span></div><button type="button" data-remove="${index}" aria-label="Remover ${escapeText(product.title)} da sacola">×</button></div>`;
-    }).join('');
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
   }
 
   function openDrawer() {
-    lastFocusedElement = document.activeElement;
-    renderDrawer();
-    $('#drawer-overlay').hidden = false;
-    $('#side-drawer').hidden = false;
-    document.body.classList.add('body-locked');
-    $('#close-drawer').focus();
+    lastFocus = document.activeElement;
+    renderBag();
+    $('#overlay').hidden = false;
+    $('#drawer').hidden = false;
+    document.body.classList.add('locked');
+    $('#drawer-close').focus();
   }
   function closeDrawer() {
-    $('#drawer-overlay').hidden = true;
-    $('#side-drawer').hidden = true;
-    document.body.classList.remove('body-locked');
-    lastFocusedElement?.focus();
+    $('#overlay').hidden = true;
+    $('#drawer').hidden = true;
+    document.body.classList.remove('locked');
+    lastFocus?.focus();
   }
 
-  function doSearch(value) {
-    state.term = String(value || '').trim();
-    state.category = 'Todos';
-    state.price = 'all';
-    state.onlyFavorites = false;
-    renderProducts();
-    syncHashToCollection(true);
-    const target = $('#colecao');
-    if (target) target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-  }
+  $('#product-grid').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-add]');
+    if (!btn) return;
+    const p = byId(Number(btn.dataset.add));
+    bag.push(p.id);
+    renderBag();
+    const { hasBag, hasShirt } = totals();
+    toast(hasBag && hasShirt ? `${p.name} na sacola · Combo Essência −10%!` : `${p.name} na sacola ✓`);
+  });
+  $('#drawer-items').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-remove]');
+    if (!btn) return;
+    bag.splice(Number(btn.dataset.remove), 1);
+    renderBag();
+    $('#drawer-close').focus();
+  });
+  $('#bag-button').addEventListener('click', openDrawer);
+  $('#drawer-close').addEventListener('click', closeDrawer);
+  $('#drawer-continue').addEventListener('click', closeDrawer);
+  $('#overlay').addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', (e) => {
+    if ($('#drawer').hidden) return;
+    if (e.key === 'Escape') closeDrawer();
+    if (e.key === 'Tab') {
+      const f = [...$('#drawer').querySelectorAll('a,button')];
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
 
-  const priceFilters = $('#price-filters');
-  if (priceFilters) {
-    priceFilters.addEventListener('click', (event) => {
-      const button = event.target.closest('[data-price]');
-      if (!button) return;
-      state.price = button.dataset.price || 'all';
-      state.onlyFavorites = false;
-      renderProducts();
-      syncHashToCollection(true);
-    });
-  }
-  const popularBox = $('#popular-searches');
-  if (popularBox) {
-    popularBox.addEventListener('click', (event) => {
-      const button = event.target.closest('[data-search]');
-      if (!button) return;
-      doSearch(button.dataset.search || '');
-    });
-  }
-  $('#product-filters').addEventListener('click', (event) => {
-    const button = event.target.closest('[data-filter]');
-    if (!button) return;
-    setCategory(button.dataset.filter);
+  $('#waitlist-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = $('#waitlist-name');
+    const name = input.value.trim().split(/\s+/)[0] || '';
+    input.value = '';
+    toast(name ? `Prontinho, ${name}! Você vai saber do próximo drop primeiro. (demonstração)` : 'Você está na lista! (demonstração)');
   });
-  document.querySelectorAll('.category-card').forEach((card) => {
-    card.addEventListener('click', () => {
-      setCategory(card.dataset.category);
-      const target = $('#colecao');
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
-    });
+
+  /* Vídeo: toca sozinho só quando aparece na tela e se a pessoa não pediu menos movimento
+     nem economia de dados. O botão sempre permite tocar ou pausar. */
+  const video = $('#hero-video');
+  const toggle = $('#video-toggle');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+  let userPaused = Boolean(calm);
+  const syncToggle = () => {
+    const paused = video.paused;
+    toggle.textContent = paused ? '▶' : '❚❚';
+    toggle.setAttribute('aria-label', paused ? 'Tocar vídeo' : 'Pausar vídeo');
+    toggle.setAttribute('aria-pressed', String(paused));
+  };
+  video.addEventListener('play', syncToggle);
+  video.addEventListener('pause', syncToggle);
+  toggle.addEventListener('click', () => {
+    if (video.paused) { userPaused = false; video.play().catch(() => {}); }
+    else { userPaused = true; video.pause(); }
   });
-  // Links do menu usam href="#colecao" nativo: mantém histórico/voltar funcionando.
-  // O JS só aplica o filtro; a rolagem é do navegador.
-  document.querySelectorAll('[data-category-link]').forEach((link) => {
-    link.addEventListener('click', () => {
-      state.category = link.dataset.categoryLink || 'Todos';
-      state.onlyFavorites = false;
-      state.term = '';
-      const desktop = $('#search-field');
-      const mobile = $('#search-mobile-field');
-      if (desktop) desktop.value = '';
-      if (mobile) mobile.value = '';
-      renderProducts();
-      closeMenu();
-    });
-  });
-  grid.addEventListener('click', (event) => {
-    const fav = event.target.closest('[data-favorite]');
-    const add = event.target.closest('[data-add]');
-    if (fav) {
-      const id = Number(fav.dataset.favorite);
-      if (state.favorites.has(id)) state.favorites.delete(id);
-      else state.favorites.add(id);
-      updateCounters();
-      renderProducts();
-    } else if (add) addToCart(Number(add.dataset.add));
-  });
-  $('#favorites-button').addEventListener('click', () => {
-    state.onlyFavorites = !state.onlyFavorites;
-    state.category = 'Todos';
-    state.price = 'all';
-    state.term = '';
-    const desktop = $('#search-field');
-    const mobile = $('#search-mobile-field');
-    if (desktop) desktop.value = '';
-    if (mobile) mobile.value = '';
-    renderProducts();
-    syncHashToCollection(true);
-    const target = $('#colecao');
-    if (target) target.scrollIntoView({ behavior: 'smooth' });
-    showToast(state.onlyFavorites ? 'Exibindo seus favoritos' : 'Exibindo a coleção completa');
-  });
-  $('#cart-button').addEventListener('click', openDrawer);
-  $('#close-drawer').addEventListener('click', closeDrawer);
-  $('.drawer-visit').addEventListener('click', closeDrawer);
-  $('#drawer-overlay').addEventListener('click', closeDrawer);
-  $('#drawer-items').addEventListener('click', (event) => {
-    const button = event.target.closest('[data-remove]');
-    if (!button) return;
-    state.cart.splice(Number(button.dataset.remove), 1);
-    renderDrawer();
-    updateCounters();
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !$('#side-drawer').hidden) closeDrawer();
-    if (event.key === 'Tab' && !$('#side-drawer').hidden) {
-      const focusables = [...$('#side-drawer').querySelectorAll('a,button,[tabindex]:not([tabindex="-1"])')].filter(el => !el.disabled);
-      const first = focusables[0], last = focusables[focusables.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    }
-  });
-  ['#search-desktop','#search-mobile'].forEach((selector) => {
-    $(selector).addEventListener('submit', (event) => {
-      event.preventDefault();
-      const value = $(selector).querySelector('input').value;
-      doSearch(value);
-    });
-  });
-  $('#clear-filters').addEventListener('click', () => {
-    state.price = 'all';
-    setCategory('Todos');
-  });
-  function closeMenu() {
-    $('#mobile-menu').hidden = true;
-    $('#mobile-menu-button').setAttribute('aria-expanded', 'false');
-    $('#mobile-menu-button').setAttribute('aria-label', 'Abrir menu');
-  }
-  $('#mobile-menu-button').addEventListener('click', () => {
-    const open = $('#mobile-menu').hidden;
-    $('#mobile-menu').hidden = !open;
-    $('#mobile-menu-button').setAttribute('aria-expanded', String(open));
-    $('#mobile-menu-button').setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-  });
-  $('#mobile-menu').addEventListener('click', (event) => { if (event.target.closest('a')) closeMenu(); });
-  grid.addEventListener('error', (event) => {
-    // Imagens do hero/categorias têm dono próprio (featured-catalog.js): não interferir.
-    if (!(event.target instanceof HTMLImageElement)) return;
-    if (event.target.dataset.fallbackSrc) return;
-    if (!event.target.dataset.imageFallback) {
-      event.target.dataset.imageFallback = 'true';
-      event.target.src = asset('tenis-creme.webp');
-      event.target.alt = 'Foto indisponível — imagem substituta';
-    }
-  }, true);
-  loadPersisted();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !userPaused) video.play().catch(() => {});
+      else if (!entry.isIntersecting) video.pause();
+    }, { threshold: 0.35 }).observe(video);
+  } else if (!userPaused) video.play().catch(() => {});
+
   renderProducts();
-  updateCounters();
+  renderBag();
 })();
-
