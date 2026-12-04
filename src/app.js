@@ -5,8 +5,8 @@
   const products = [
     { id: 1, type: 'ecobag', name: 'Ecobag Patchwork Raiz', note: 'Retalhos de linho, xadrez e veludo cotelê', price: 59.9, image: 'ecobag-patchwork.webp', badge: 'Peça única', alt: 'Ecobag de patchwork em tons de marrom e bege com coroa bordada, pendurada numa escada de madeira' },
     { id: 2, type: 'ecobag', name: 'Ecobag Essência Cru', note: 'Lona crua reaproveitada', price: 39.9, image: 'ecobag-cru.webp', badge: 'Mais vendida', alt: 'Ecobag de lona cor cru com a coroa Montier estampada em marrom' },
-    { id: 3, type: 'camiseta', name: 'Camiseta Coroa Cacau', note: 'Modelagem feminina · PP ao G4', price: 69.9, image: 'camiseta-coroa-feminina.webp', badge: 'Lote limitado', alt: 'Mulher vestindo camiseta marrom cacau com coroa bordada no peito' },
-    { id: 4, type: 'camiseta', name: 'Camiseta Coroa Cacau', note: 'Modelagem unissex · PP ao G4', price: 69.9, image: 'camiseta-coroa-masculina.webp', badge: 'Lote limitado', alt: 'Homem vestindo camiseta marrom cacau com coroa bordada no peito' },
+    { id: 3, type: 'camiseta', name: 'Camiseta Coroa Cacau Feminina', note: 'Modelagem feminina · PP ao G4', price: 69.9, image: 'camiseta-coroa-feminina.webp', badge: 'Lote limitado', alt: 'Mulher vestindo camiseta marrom cacau com coroa bordada no peito' },
+    { id: 4, type: 'camiseta', name: 'Camiseta Coroa Cacau Unissex', note: 'Modelagem unissex · PP ao G4', price: 69.9, image: 'camiseta-coroa-masculina.webp', badge: 'Lote limitado', alt: 'Homem vestindo camiseta marrom cacau com coroa bordada no peito' },
   ];
   const COMBO_OFF = 0.1;
   const FREE_SHIPPING = 99;
@@ -35,7 +35,7 @@
           <p>${p.note}</p>
           <div class="product-buy">
             <strong>${money(p.price)}</strong>
-            <button type="button" class="btn btn-dark btn-small" data-add="${p.id}">Adicionar</button>
+            <button type="button" class="btn btn-dark btn-small" data-add="${p.id}" aria-label="Adicionar ${p.name} à sacola, ${money(p.price)}">Adicionar</button>
           </div>
         </div>
       </article>`).join('');
@@ -89,12 +89,14 @@
     $('#overlay').hidden = false;
     $('#drawer').hidden = false;
     document.body.classList.add('locked');
+    for (const el of document.querySelectorAll('header, main, footer, .skip-link')) el.inert = true;
     $('#drawer-close').focus();
   }
   function closeDrawer() {
     $('#overlay').hidden = true;
     $('#drawer').hidden = true;
     document.body.classList.remove('locked');
+    for (const el of document.querySelectorAll('header, main, footer, .skip-link')) el.inert = false;
     lastFocus?.focus();
   }
 
