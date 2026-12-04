@@ -21,6 +21,6 @@ Fotos em WebP (16 a 73 KB cada) e vídeo de 15 s comprimido (~465 KB). HTML, CSS
 
 ## Como abrir
 
-Abra `index.html` no navegador ou acesse https://tjwj113.github.io/montier/ (GitHub Pages, branch `main`, pasta raiz).
+Abra `index.html` no navegador ou acesse https://tjwj113.github.io/passo-leve/ (GitHub Pages, branch `main`, pasta raiz).
 
 Preços e nomes de produtos são ilustrativos.
